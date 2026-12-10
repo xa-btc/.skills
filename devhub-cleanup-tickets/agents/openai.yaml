@@ -1,0 +1,4 @@
+interface:
+  display_name: "DevHub Cleanup Tickets"
+  short_description: "Review titles and merge duplicate DevHub tickets"
+  default_prompt: "Use $devhub-cleanup-tickets ExamplePlugin to propose clearer active-ticket titles and duplicate merges for human approval."

@@ -1,0 +1,146 @@
+# Protection and Encryption Record
+
+> This tracked document contains no passwords, passphrases, private keys, signing keys, data-encryption keys, recovery keys, tokens, webhooks, or other secret values. Record only non-secret identifiers and restricted-store references.
+
+| Field | Value |
+| --- | --- |
+| Project | `{{PROJECT_NAME}}` |
+| Record ID | `{{RECORD_ID}}` |
+| Status | Draft |
+| Owner | [fill before release] |
+| Created UTC | `{{CREATED_UTC}}` |
+| Last reviewed UTC | [fill before release] |
+
+## Scope and threat model
+
+### Distribution and trust boundary
+
+- Who receives and controls the runtime device: [fill before release]
+- Offline operation required: [fill before release]
+- Server or platform-vault dependency allowed: [fill before release]
+- Likely attacker capability: [fill before release]
+- Explicitly out of scope: [fill before release]
+
+### Protected assets and residual risk
+
+| Artifact or asset | Classification | Protection goal | Control | Residual risk |
+| --- | --- | --- | --- | --- |
+| [fill before release] | Code/IP, credential, private data, licensed asset, signature, symbol, or metadata | [fill before release] | [fill before release] | [fill before release] |
+
+## Release profile
+
+| Field | Value |
+| --- | --- |
+| Release/version | [fill before release] |
+| Target runtime/architecture | [fill before release] |
+| Project/dependency license obligations | [fill before release] |
+| Final artifact paths | [fill before release] |
+| `profileId` | [fill before release] |
+| Build ID and per-build variation mechanism | [fill before release; naming seed/map hashes or encryption operation IDs, never secret values] |
+| Protector and pinned version | [fill before release] |
+| Protector config path | `xapr/` [fill before release; exact project-relative file] |
+| Protector config SHA-256 | [fill before release] |
+| Private `xapr/` source backup and restore reference | [fill before release; ignored by Git unless explicitly requested tracked] |
+| Protected-build command | [fill before release; environment-variable names only] |
+| Map/symbol escrow reference | [fill before release; restricted location, no contents] |
+| Signing method/tool | [fill before release] |
+| Public certificate identity/fingerprint | [fill before release] |
+
+## Cryptography design
+
+Complete this section only when actual encrypted data exists. Do not call packing, embedding, renaming, XOR, Base64, or compression encryption.
+
+Identify the exact encrypted payload and runtime key source. Set cryptographic fields to N/A with a reason when protection only varies names or mappings. If actual AEAD uses a client-recoverable key, record both the real primitive and the limited resistance to local extraction. Keep persisted-data key migration separate from executable obfuscation.
+
+| Field | Value |
+| --- | --- |
+| `schemeVersion` | [fill before release] |
+| Authenticated-encryption algorithm | [fill before release] |
+| Key size | [fill before release] |
+| Nonce generation and uniqueness scope | [fill before release] |
+| Authenticated metadata/AAD | [fill before release] |
+| Container/header layout | [fill before release] |
+| KDF and parameters, if password-derived | [fill before release; no password] |
+| Key source and client-recovery boundary | [fill before release; non-secret reference only] |
+| Runtime plaintext lifetime/cleanup | [fill before release] |
+| Failure behavior | [fill before release] |
+
+## Key and secret references
+
+Do not paste the referenced values here.
+
+| Purpose | `keyId` or credential ID | Non-secret store/reference | Created UTC | Rotation trigger | Previous-version compatibility |
+| --- | --- | --- | --- | --- | --- |
+| [fill before release] | [fill before release] | [fill before release] | [fill before release] | [fill before release] | [fill before release] |
+
+## Rotation ledger
+
+| UTC date | Release | Previous scheme/key/profile IDs | New scheme/key/profile IDs | Reason | Recovery verified | Runtime verified |
+| --- | --- | --- | --- | --- | --- | --- |
+| [fill before release] | [fill before release] | [fill before release] | [fill before release] | Initial profile | [fill before release] | [fill before release] |
+
+## Compatibility exclusions
+
+Keep exclusions narrow. Every exclusion needs a test.
+
+| Surface | Keep/exclude rule | Reason | Verification test |
+| --- | --- | --- | --- |
+| [fill before release] | [fill before release] | [fill before release] | [fill before release] |
+
+Check explicitly where relevant:
+
+- public/exported API and plugin entry points;
+- reflection and dependency injection;
+- serializers and persisted type/member names;
+- IPC, command, route, native export, and P/Invoke names;
+- resource, XAML, manifest, updater, and installer lookup;
+- crash reporting, licensing, and anti-cheat/host compatibility.
+
+## Build and release procedure
+
+Document exact commands with secret-bearing values referenced only by environment-variable or vault-entry name.
+
+Record any user-owned or prohibited build/runtime gates before execution. Identify the designated protection stage, such as Build or first Prepare after a new build; subsequent preparation and publication preserve the exact tested bytes and verify their receipt. Keep `xapr/` source inputs separate from generated output and preserve exact private recovery copies.
+
+1. Restore/build: [fill before release]
+2. Pre-protection tests: [fill before release]
+3. Obfuscate/protect: [fill before release]
+4. Encrypt private payloads: [fill before release]
+5. Test protected artifacts: [fill before release]
+6. Sign final bytes: [fill before release]
+7. Package and inventory: [fill before release]
+8. Release authorization gate: [fill before release]
+
+## Verification evidence
+
+| UTC date | Artifact hash or build ID | Check | Result | Evidence location | Remaining gate |
+| --- | --- | --- | --- | --- | --- |
+| [fill before release] | [fill before release] | Protected build/tests/runtime/decompiler/string scan/signature/package audit | [fill before release] | [fill before release] | [fill before release] |
+
+Required evidence before claiming release-ready:
+
+- protected release build succeeds;
+- tests run against protected output;
+- real-host/runtime smoke passes when applicable;
+- sensitive-literal and package-content audit passes;
+- signature verifies after final byte mutation;
+- no raw assets, unprotected binaries, private symbols/maps, local key bundles, or credentials ship;
+- required license and third-party notices remain present;
+- corruption/tamper test fails closed;
+- rotation recovery and rollback are verified when applicable.
+
+## Recovery and incident response
+
+- Restricted recovery owner/location: [fill before release]
+- Map/symbol recovery procedure: [fill before release]
+- Lost-key behavior and restore procedure: [fill before release]
+- Suspected-leak response and authorized rotation path: [fill before release]
+- Rollback procedure and compatibility limit: [fill before release]
+- Data that becomes unrecoverable after key retirement: [fill before release]
+
+## Known limits
+
+- A distributed program exposes executable logic and plaintext needed at runtime to a sufficiently capable local attacker.
+- Obfuscation raises cost; it does not guarantee secrecy.
+- Platform-bound storage protects data at rest but not necessarily from the same user or administrator while the application runs.
+- Current accepted residual risks: [fill before release]

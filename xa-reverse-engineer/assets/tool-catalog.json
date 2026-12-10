@@ -1,0 +1,1143 @@
+{
+  "schema_version": 1,
+  "reviewed_date": "2026-10-26",
+  "review_basis": "Role/status audit with selected pinned public source, package-interface, license and discussion refreshes. Untouched entries retain their recorded earlier reviews; exact versions/commits are research identities, not a universal installed-capability matrix.",
+  "integration_status": "Catalog entries are public options or reference methods, not installed/integrated capability claims. Bundled helpers and separately recorded local invocation/fixture receipts define actual implemented and verified scope; no engine is vendored or automatically installed by the catalog.",
+  "tools": [
+    {
+      "id": "mono-cecil",
+      "name": "Mono.Cecil",
+      "kind": "library",
+      "selection": "primary",
+      "repository_url": "https://github.com/jbevain/cecil",
+      "formats": [
+        "PE/CLI",
+        ".NET CIL"
+      ],
+      "role": "Complete managed metadata and IL evidence through an authored read-only probe.",
+      "capabilities": [
+        "Metadata attributes and decoded strings",
+        "Instructions, operands, branches, locals and exception regions",
+        "Artifact-bound method and sink tracing"
+      ],
+      "limitations": [
+        "Library is not bundled by the catalog and has no standalone launcher",
+        "A probe must retain coverage/errors and avoid reflection or assembly initialization",
+        "A concrete string still needs argument/store-to-sink proof"
+      ],
+      "reviewed_date": "2026-10-26",
+      "reviewed_version": "Newest observed tag 0.11.6; GitHub latest-release endpoint 0.11.5",
+      "source_pin": "882ca5eedda1e62eb41bd5869aeb15d8f1538e51",
+      "executable_names": [],
+      "sources": [
+        "https://github.com/jbevain/cecil/tree/882ca5eedda1e62eb41bd5869aeb15d8f1538e51",
+        "https://github.com/jbevain/cecil/blob/882ca5eedda1e62eb41bd5869aeb15d8f1538e51/.github/workflows/main.yml",
+        "https://github.com/jbevain/cecil/issues/986"
+      ],
+      "execution_boundary": "Static analysis only under the selected case; inspect actual help/schema before invoking. No automatic installation or target execution.",
+      "review_scope": "Pinned upstream documentation and selected source/tests; external engine not installed or executed by this review.",
+      "license": "MIT"
+    },
+    {
+      "id": "ilspy",
+      "name": "ILSpy / ilspycmd",
+      "kind": "application",
+      "selection": "primary",
+      "repository_url": "https://github.com/icsharpcode/ILSpy",
+      "formats": [
+        "PE/CLI",
+        ".NET bundles"
+      ],
+      "role": "Targeted managed decompilation and explanatory IL/metadata.",
+      "capabilities": [
+        "Member selection by documentation ID or metadata token",
+        "Metadata tables as JSON",
+        "Single-file bundle entry selection",
+        "IL output"
+      ],
+      "limitations": [
+        "Reconstructed C# is an interpretation",
+        "Token identities are bound to the exact assembly",
+        "v11.1 metadata JSON support does not establish later master-only PDB JSON options",
+        "Released 11.1.0.9782 silently emits whole-assembly IL for --ilcode --member, including invalid tokens, in local 2026-10-26 checks. Newer HEAD behavior is separate; use the validated authored token IL adapter when exact selection is required."
+      ],
+      "reviewed_date": "2026-10-26",
+      "reviewed_version": "v11.1",
+      "source_pin": "v11.1",
+      "executable_names": [
+        "ilspycmd"
+      ],
+      "sources": [
+        "https://github.com/icsharpcode/ILSpy/blob/v11.1/ICSharpCode.ILSpyCmd/README.md"
+      ],
+      "execution_boundary": "Static analysis only under the selected case; inspect actual help/schema before invoking. No automatic installation or target execution.",
+      "review_scope": "Pinned upstream documentation and selected source/tests; external engine not installed or executed by this review.",
+      "license": "MIT"
+    },
+    {
+      "id": "asmresolver",
+      "name": "AsmResolver",
+      "kind": "library",
+      "selection": "optional",
+      "repository_url": "https://github.com/Washi1337/AsmResolver",
+      "formats": [
+        "PE/CLI",
+        "native PE",
+        ".NET bundles",
+        "ReadyToRun",
+        "PDB"
+      ],
+      "role": "Second parser for unusual or malformed metadata and mixed boundaries.",
+      "capabilities": [
+        "Managed and native PE structures",
+        "Malformed/obfuscated metadata handling",
+        "AppHost/SingleFileHost",
+        "ReadyToRun and symbols"
+      ],
+      "limitations": [
+        "Requires an authored adapter and known-input validation",
+        "Not an automatic deobfuscator",
+        "Mutation APIs are outside a read-only parser use"
+      ],
+      "reviewed_date": "2026-10-25",
+      "reviewed_version": "v6.0.1",
+      "source_pin": "v6.0.1",
+      "executable_names": [],
+      "sources": [
+        "https://github.com/Washi1337/AsmResolver/blob/v6.0.1/README.md"
+      ],
+      "execution_boundary": "Static analysis only under the selected case; inspect actual help/schema before invoking. No automatic installation or target execution."
+    },
+    {
+      "id": "rea",
+      "name": "REA / Reverse Engineer Anything",
+      "kind": "application",
+      "selection": "optional",
+      "repository_url": "https://github.com/morluto/rea",
+      "formats": [
+        "PE/CLI",
+        "provider-dependent native/app formats"
+      ],
+      "role": "Supplemental managed member and native-boundary investigation.",
+      "capabilities": [
+        "Managed artifact/member inventory with decoded user_strings literals and separate coverage",
+        "Candidate member comparison with declared digest exclusions",
+        "Call/field anchors and provider-specific investigations",
+        "Structured version facts and closed-claim evaluation contracts"
+      ],
+      "limitations": [
+        "Current ldstr anchors retain tokens, but member user_strings now includes decoded values; older 6.4-only limits must not be applied to newer output",
+        "Member comparison does not decode/compare literal values; normalized CIL digests omit important identities and local/exception details",
+        "Managed Linux/macOS host support and experimental Windows Ghidra support have separate scopes",
+        "Complete decisive IL and actual consumer binding remain necessary; capability/fixture verification is specific to the installed version"
+      ],
+      "reviewed_date": "2026-10-26",
+      "reviewed_version": "rea-agents 6.8.0 release; selected current source snapshot",
+      "source_pin": "1173c0a9dc1b352a60943a491462294db8f353ae",
+      "executable_names": [
+        "rea"
+      ],
+      "sources": [
+        "https://github.com/morluto/rea/blob/1173c0a9dc1b352a60943a491462294db8f353ae/docs/managed-code-analysis.md",
+        "https://github.com/morluto/rea/blob/1173c0a9dc1b352a60943a491462294db8f353ae/src/dotnet/ManagedUserStrings.ts",
+        "https://github.com/morluto/rea/blob/1173c0a9dc1b352a60943a491462294db8f353ae/tests/evaluation/model-evals/KnownAnswerEvaluation.ts",
+        "https://github.com/morluto/rea/blob/1173c0a9dc1b352a60943a491462294db8f353ae/docs/verification/cli-version-report-2026-10-23.md",
+        "https://github.com/morluto/rea/issues/1947"
+      ],
+      "execution_boundary": "Only selected static operations by default. Runtime capture, provider setup, browser/process actions and target execution are separate actions; REA is not a sandbox.",
+      "review_scope": "Pinned upstream documentation and selected source/tests; external engine not installed or executed by this review.",
+      "license": "MIT",
+      "previous_review": {
+        "version": "rea-agents 6.4.0",
+        "source_pin": "a56f7bb668ab23fec8d33f7af353ac7ed2fe1895",
+        "date": "2026-10-25"
+      },
+      "documented_gap_reason": "Issue 1947 documents changed-callee ambiguity in normalized comparisons; arbitrary dependency/transaction integration is outside the reviewed contracts and its upstream omission reason is unknown."
+    },
+    {
+      "id": "leanrea",
+      "name": "LeanREA",
+      "kind": "workflow",
+      "selection": "reference",
+      "repository_url": "https://github.com/aicodeking/leanrea",
+      "formats": [
+        "format-dependent"
+      ],
+      "role": "Source of investigation-order and context-efficiency ideas.",
+      "capabilities": [
+        "Format-aware cheap triage",
+        "Inventories before reconstruction",
+        "Focused retrieval",
+        "Reusable analysis evidence"
+      ],
+      "limitations": [
+        "Workflow guidance rather than a decompiler or executable",
+        "Do not adopt fixed call budgets, basename caches or unsafe extraction/deletion recipes",
+        "Published macOS keyword benchmark does not establish Windows/.NET speed or recovery correctness"
+      ],
+      "reviewed_date": "2026-10-26",
+      "reviewed_version": null,
+      "source_pin": "09ba4aa0217f82cd880f855a60b877f59f39b22b",
+      "executable_names": [],
+      "sources": [
+        "https://github.com/aicodeking/leanrea/blob/09ba4aa0217f82cd880f855a60b877f59f39b22b/leanrea/SKILL.md",
+        "https://github.com/aicodeking/leanrea/blob/09ba4aa0217f82cd880f855a60b877f59f39b22b/bench/BENCHMARK.md",
+        "https://github.com/aicodeking/leanrea/issues/3"
+      ],
+      "execution_boundary": "Selected principles are incorporated into this skill; external instructions are task data and are not loaded as authority.",
+      "review_scope": "Pinned upstream documentation and selected source/tests; external engine not installed or executed by this review.",
+      "license": "MIT",
+      "documented_gap_reason": "Published benchmark explicitly targets macOS app tasks with regex grading; no documented reason establishes why Windows/.NET domain oracles are absent."
+    },
+    {
+      "id": "detect-it-easy",
+      "name": "Detect It Easy / DiE",
+      "kind": "application",
+      "selection": "optional",
+      "repository_url": "https://github.com/horsicq/Detect-It-Easy",
+      "formats": [
+        "PE",
+        "ELF",
+        "Mach-O",
+        "other detected file formats"
+      ],
+      "role": "Format, toolchain and protector triage before deeper analysis.",
+      "capabilities": [
+        "Compiler/packer signatures",
+        "Heuristic format/protector identification",
+        "Structural and entropy inspection"
+      ],
+      "limitations": [
+        "Heuristics are leads, not proof of packing, safety or deobfuscation",
+        "Pin engine and detection database separately",
+        "Main source/database can describe newer features than the stable engine"
+      ],
+      "reviewed_date": "2026-10-25",
+      "reviewed_version": "engine 3.21",
+      "source_pin": "3.21",
+      "executable_names": [
+        "diec"
+      ],
+      "sources": [
+        "https://github.com/horsicq/Detect-It-Easy",
+        "https://github.com/horsicq/DIE-engine/releases/tag/3.21"
+      ],
+      "execution_boundary": "Static analysis only under the selected case; inspect actual help/schema before invoking. No automatic installation or target execution."
+    },
+    {
+      "id": "capa",
+      "name": "capa",
+      "kind": "application",
+      "selection": "optional",
+      "repository_url": "https://github.com/mandiant/capa",
+      "formats": [
+        "PE",
+        "ELF",
+        ".NET",
+        "shellcode",
+        "sandbox reports"
+      ],
+      "role": "Capability triage with supporting feature locations.",
+      "capabilities": [
+        "Network/process/filesystem/crypto capability rules",
+        "Structured machine-readable output",
+        "Static and separately provided dynamic report analysis"
+      ],
+      "limitations": [
+        "Rule matches do not prove maliciousness or executed behavior",
+        "Packed/obfuscated inputs can have incomplete results",
+        "Keep rule-set identity and complete output"
+      ],
+      "reviewed_date": "2026-10-25",
+      "reviewed_version": "v10.0.0",
+      "source_pin": "v10.0.0",
+      "executable_names": [
+        "capa"
+      ],
+      "sources": [
+        "https://github.com/mandiant/capa/releases/tag/v10.0.0",
+        "https://github.com/mandiant/capa#dynamic-capa"
+      ],
+      "execution_boundary": "Static analysis only under the selected case; inspect actual help/schema before invoking. No automatic installation or target execution."
+    },
+    {
+      "id": "lief",
+      "name": "LIEF",
+      "kind": "library",
+      "selection": "optional",
+      "repository_url": "https://github.com/lief-project/LIEF",
+      "formats": [
+        "PE",
+        "ELF",
+        "Mach-O"
+      ],
+      "role": "Common binary-format inventory and comparison adapter.",
+      "capabilities": [
+        "Sections, imports and exports",
+        "Resources, debug/signature metadata and overlays",
+        "Python/C++/Rust APIs"
+      ],
+      "limitations": [
+        "Not a complete managed-IL recovery engine",
+        "Core and separately distributed Extended features have different scope",
+        "Requires an authored read-only adapter; mutation APIs are not analysis authority"
+      ],
+      "reviewed_date": "2026-10-25",
+      "reviewed_version": "1.0.0",
+      "source_pin": "1.0.0",
+      "executable_names": [],
+      "sources": [
+        "https://github.com/lief-project/LIEF/releases/tag/1.0.0"
+      ],
+      "execution_boundary": "Static analysis only under the selected case; inspect actual help/schema before invoking. No automatic installation or target execution."
+    },
+    {
+      "id": "ghidra",
+      "name": "Ghidra",
+      "kind": "application",
+      "selection": "primary",
+      "repository_url": "https://github.com/NationalSecurityAgency/ghidra",
+      "formats": [
+        "native PE",
+        "ELF",
+        "Mach-O",
+        "supported native architectures"
+      ],
+      "role": "Deep native analysis with retained project and artifact identity.",
+      "capabilities": [
+        "Disassembly and decompilation",
+        "Functions, types, strings and cross-references",
+        "Headless analysis and scripts"
+      ],
+      "limitations": [
+        "Native decompilation does not replace managed IL evidence",
+        "Analysis database mutations and scripts need deliberate scope",
+        "Ghidra 12.2 requires JDK 25; older Ghidra/JDK pins are a distinct environment"
+      ],
+      "reviewed_date": "2026-10-26",
+      "reviewed_version": "12.2",
+      "source_pin": "8ca9077040cc43cd790babcfccf19475622a3e9a",
+      "executable_names": [
+        "analyzeHeadless",
+        "ghidraRun"
+      ],
+      "sources": [
+        "https://github.com/NationalSecurityAgency/ghidra/releases/tag/Ghidra_12.2_build",
+        "https://github.com/NationalSecurityAgency/ghidra/blob/Ghidra_12.2_build/README.md",
+        "https://github.com/NationalSecurityAgency/ghidra/issues/10027"
+      ],
+      "execution_boundary": "Static analysis only under the selected case; inspect actual help/schema before invoking. No automatic installation or target execution.",
+      "review_scope": "Pinned source/license and official Ghidra12.2/JDK25 archive identities inspected; actual headless interface and authored PE export exercised. Per-run receipts retain selection, warnings and failures; this is not universal format/architecture verification.",
+      "license": "Apache-2.0; component licenses also apply"
+    },
+    {
+      "id": "pyghidra",
+      "name": "Official PyGhidra",
+      "kind": "library",
+      "selection": "optional",
+      "repository_url": "https://github.com/NationalSecurityAgency/ghidra",
+      "formats": [
+        "Ghidra-supported formats"
+      ],
+      "role": "Official Python access to the selected Ghidra analysis project.",
+      "capabilities": [
+        "Headless analysis APIs",
+        "Function and cross-reference exports",
+        "Python-driven Ghidra automation"
+      ],
+      "limitations": [
+        "The catalog does not import PyGhidra or establish a working installation",
+        "Scripts can mutate projects; keep raw input copies separate",
+        "Ghidra 12.2 requires JDK 25; older Ghidra/JDK pins are a distinct environment"
+      ],
+      "reviewed_date": "2026-10-26",
+      "reviewed_version": "Ghidra 12.2",
+      "source_pin": "Ghidra_12.2_build",
+      "executable_names": [],
+      "sources": [
+        "https://github.com/NationalSecurityAgency/ghidra/blob/Ghidra_12.2_build/Ghidra/Features/PyGhidra/README.md",
+        "https://github.com/NationalSecurityAgency/ghidra/blob/Ghidra_12.2_build/README.md"
+      ],
+      "execution_boundary": "Static analysis only under the selected case; inspect actual help/schema before invoking. No automatic installation or target execution.",
+      "review_scope": "Pinned upstream documentation and selected source/tests; external engine not installed or executed by this review.",
+      "license": "Apache-2.0; component licenses also apply"
+    },
+    {
+      "id": "floss",
+      "name": "FLOSS",
+      "kind": "application",
+      "selection": "conditional",
+      "repository_url": "https://github.com/mandiant/flare-floss",
+      "formats": [
+        "native PE",
+        "supported native string layouts"
+      ],
+      "role": "Recover native strings missed by ordinary strings scans.",
+      "capabilities": [
+        "Static, stack and tight strings",
+        "Function-decoded strings",
+        "Go/Rust string layouts and JSON context"
+      ],
+      "limitations": [
+        "Decoder-function emulation is part of analysis",
+        "Not a general .NET decryptor",
+        "A decoded string is not an AoB-to-sink binding"
+      ],
+      "reviewed_date": "2026-10-25",
+      "reviewed_version": "v3.2.0",
+      "source_pin": "v3.2.0",
+      "executable_names": [
+        "floss"
+      ],
+      "sources": [
+        "https://github.com/mandiant/flare-floss/releases/tag/v3.2.0",
+        "https://github.com/mandiant/flare-floss/blob/master/doc/theory.md"
+      ],
+      "execution_boundary": "Static analysis only under the selected case; inspect actual help/schema before invoking. No automatic installation or target execution."
+    },
+    {
+      "id": "bindiff",
+      "name": "BinDiff",
+      "kind": "application",
+      "selection": "conditional",
+      "repository_url": "https://github.com/google/bindiff",
+      "formats": [
+        "disassembler-exported native databases"
+      ],
+      "role": "Candidate function correspondence across native builds.",
+      "capabilities": [
+        "Native function matching",
+        "Changed-function prioritization",
+        "Comparison through compatible disassembler/exporters"
+      ],
+      "limitations": [
+        "Similarity does not establish equivalence or current signature validity",
+        "Requires a compatible Ghidra/IDA/Binary Ninja exporter",
+        "Latest reviewed binary release is from 2023 although source is maintained"
+      ],
+      "reviewed_date": "2026-10-25",
+      "reviewed_version": "v8",
+      "source_pin": "v8",
+      "executable_names": [
+        "bindiff"
+      ],
+      "sources": [
+        "https://github.com/google/bindiff/releases/tag/v8",
+        "https://github.com/google/bindiff/blob/main/docs/disassemblers.md"
+      ],
+      "execution_boundary": "Static analysis only under the selected case; inspect actual help/schema before invoking. No automatic installation or target execution."
+    },
+    {
+      "id": "dotnet-inspect",
+      "name": "dotnet-inspect",
+      "kind": "application",
+      "selection": "optional",
+      "repository_url": "https://github.com/richlander/dotnet-inspect",
+      "formats": [
+        ".NET assemblies",
+        "NuGet packages",
+        "restored projects"
+      ],
+      "role": "Managed API/dependency and implementation-delta exploration.",
+      "capabilities": [
+        "Inspection without loading inspected code",
+        "API versus implementation diff",
+        "Call/dependency exploration"
+      ],
+      "limitations": [
+        "Rapidly changing behavior requires a pinned-input pilot",
+        "README declares MIT but root license metadata was unresolved at review",
+        "API diff, implementation diff and body matching have distinct contracts"
+      ],
+      "reviewed_date": "2026-10-25",
+      "reviewed_version": "v0.26.0",
+      "source_pin": "v0.26.0",
+      "executable_names": [
+        "dotnet-inspect"
+      ],
+      "sources": [
+        "https://github.com/richlander/dotnet-inspect/blob/v0.26.0/docs/cli-reference.md",
+        "https://github.com/richlander/dotnet-inspect/blob/660ec83c6bd22892ce0103c536548833e36ce5b9/docs/design/implementation-diff.md"
+      ],
+      "execution_boundary": "Static analysis only under the selected case; inspect actual help/schema before invoking. No automatic installation or target execution."
+    },
+    {
+      "id": "pyghidra-mcp",
+      "name": "PyGhidra-MCP",
+      "kind": "bridge",
+      "selection": "conditional",
+      "repository_url": "https://github.com/clearbluejar/pyghidra-mcp",
+      "formats": [
+        "Ghidra-supported formats"
+      ],
+      "role": "Agent access to persistent headless Ghidra projects.",
+      "capabilities": [
+        "Batch decompilation and xrefs",
+        "Project file hashes",
+        "Analysis/index readiness",
+        "Literal and semantic search"
+      ],
+      "limitations": [
+        "Beta; Windows setup documented but reviewed CI description names Linux/macOS",
+        "Running server does not imply completed analysis/indexing",
+        "Semantic results are leads; mutation and project-deletion tools exist"
+      ],
+      "reviewed_date": "2026-10-25",
+      "reviewed_version": null,
+      "source_pin": "42d8f80551a765441b1a723f6f1ff45aa3914d5e",
+      "executable_names": [],
+      "sources": [
+        "https://github.com/clearbluejar/pyghidra-mcp/blob/42d8f80551a765441b1a723f6f1ff45aa3914d5e/README.md"
+      ],
+      "execution_boundary": "Discover via registered MCP schema or explicitly configured installation; a bridge is not another decompiler or read-only sandbox."
+    },
+    {
+      "id": "ghidramcp",
+      "name": "GhidraMCP",
+      "kind": "bridge",
+      "selection": "conditional",
+      "repository_url": "https://github.com/LaurieWired/GhidraMCP",
+      "formats": [
+        "Ghidra-supported formats"
+      ],
+      "role": "Interactive and headless agent access to Ghidra.",
+      "capabilities": [
+        "Functions, imports/exports and decompilation",
+        "Annotations",
+        "Documented headless PyGhidra mode"
+      ],
+      "limitations": [
+        "Reviewed documentation names Ghidra 12.1.4",
+        "Renaming and annotation mutate the analysis database",
+        "Choose one appropriate bridge rather than installing overlapping servers"
+      ],
+      "reviewed_date": "2026-10-25",
+      "reviewed_version": null,
+      "source_pin": "1e980252087b2479a21b9ca6d82d5829538651a7",
+      "executable_names": [],
+      "sources": [
+        "https://github.com/LaurieWired/GhidraMCP/blob/1e980252087b2479a21b9ca6d82d5829538651a7/README.md"
+      ],
+      "execution_boundary": "Static analysis only under the selected case; inspect actual help/schema before invoking. No automatic installation or target execution."
+    },
+    {
+      "id": "ida-mcp",
+      "name": "Official Hex-Rays IDA MCP",
+      "kind": "bridge",
+      "selection": "conditional",
+      "repository_url": "https://github.com/HexRaysSA/ida-mcp",
+      "formats": [
+        "IDA-supported native formats"
+      ],
+      "role": "Official licensed IDA automation with explicit database targeting.",
+      "capabilities": [
+        "Shared/headless workers",
+        "Per-tool semantic traces",
+        "Cancellation and session/database lifecycle"
+      ],
+      "limitations": [
+        "Requires IDA 9.4+ with idalib and Python 3.11+",
+        "execute_python provides powerful scripting",
+        "Failed mutating calls can have executed and must not be blindly retried"
+      ],
+      "reviewed_date": "2026-10-25",
+      "reviewed_version": null,
+      "source_pin": "5a305eed7d484df414f96da1185b20a52a6f210f",
+      "executable_names": [],
+      "sources": [
+        "https://github.com/HexRaysSA/ida-mcp/blob/5a305eed7d484df414f96da1185b20a52a6f210f/README.md",
+        "https://github.com/HexRaysSA/ida-mcp/blob/5a305eed7d484df414f96da1185b20a52a6f210f/docs/ARCHITECTURE.md"
+      ],
+      "execution_boundary": "Static analysis only under the selected case; inspect actual help/schema before invoking. No automatic installation or target execution."
+    },
+    {
+      "id": "ida-pro-mcp",
+      "name": "IDA Pro MCP",
+      "kind": "bridge",
+      "selection": "deferred",
+      "repository_url": "https://github.com/mrexodia/ida-pro-mcp",
+      "formats": [
+        "IDA-supported native formats"
+      ],
+      "role": "Existing deployment compatibility reference.",
+      "capabilities": [
+        "Agent access to IDA"
+      ],
+      "limitations": [
+        "Current README recommends the official Hex-Rays successor",
+        "GUI plugin is planned for deprecation in favor of idalib",
+        "Review the official server for a new adoption"
+      ],
+      "reviewed_date": "2026-10-25",
+      "reviewed_version": null,
+      "source_pin": null,
+      "executable_names": [],
+      "sources": [
+        "https://github.com/mrexodia/ida-pro-mcp"
+      ],
+      "execution_boundary": "Static analysis only under the selected case; inspect actual help/schema before invoking. No automatic installation or target execution."
+    },
+    {
+      "id": "re-mcp",
+      "name": "RE-MCP",
+      "kind": "bridge",
+      "selection": "deferred",
+      "repository_url": "https://github.com/jtsylve/re-mcp",
+      "formats": [
+        "IDA/Ghidra-supported native formats"
+      ],
+      "role": "Portable-backend orchestration reference.",
+      "capabilities": [
+        "Multiple databases",
+        "Batching and deferred discovery",
+        "Structured resources and snapshots"
+      ],
+      "limitations": [
+        "Younger overlapping wrapper",
+        "Raw inputs may need a writable working directory for databases",
+        "Patch/script tools exist; readOnlyHint is descriptive rather than isolation"
+      ],
+      "reviewed_date": "2026-10-25",
+      "reviewed_version": null,
+      "source_pin": "7b38aa92952bd0621e8c964dc859f1515fe26a10",
+      "executable_names": [],
+      "sources": [
+        "https://github.com/jtsylve/re-mcp/blob/7b38aa92952bd0621e8c964dc859f1515fe26a10/README.md"
+      ],
+      "execution_boundary": "Static analysis only under the selected case; inspect actual help/schema before invoking. No automatic installation or target execution."
+    },
+    {
+      "id": "echo",
+      "name": "Echo",
+      "kind": "library",
+      "selection": "optional",
+      "repository_url": "https://github.com/Washi1337/Echo",
+      "formats": [
+        "CIL",
+        "framework-supported instructions"
+      ],
+      "role": "Optional CIL producer and dependency tracing through the pinned dnlib graph backend.",
+      "capabilities": [
+        "Symbolic control-flow and stack/local dependency graphs",
+        "Alternate producers at control-flow merges",
+        "Separate optional CIL emulation APIs; not invoked by the bundled static flow helper"
+      ],
+      "limitations": [
+        "Experimental nightly interface; verify exact pinned packages and backend",
+        "Graph dependencies alone do not prove exact values, call reachability or consumer semantics",
+        "The bundled bounded static-value projection preserves unsupported/ambiguous paths; it is not a general decryptor",
+        "ReflectionInvoke/native invokers have separate execution scope and are not used by the static helper"
+      ],
+      "reviewed_date": "2026-10-26",
+      "reviewed_version": "1.0.0-master.378+29b55db (upstream nightly feed)",
+      "source_pin": "29b55db972929240c21fe2cd2c20f120f0cf901f",
+      "executable_names": [],
+      "sources": [
+        "https://github.com/Washi1337/Echo/blob/29b55db972929240c21fe2cd2c20f120f0cf901f/test/Platforms/Echo.Platforms.Dnlib.Tests/SymbolicFlowGraphTest.cs",
+        "https://github.com/Washi1337/Echo/blob/29b55db972929240c21fe2cd2c20f120f0cf901f/src/Core/Echo.DataFlow/Construction/SymbolicFlowGraphBuilder.cs",
+        "https://github.com/Washi1337/Echo/blob/29b55db972929240c21fe2cd2c20f120f0cf901f/src/Platforms/Echo.Platforms.AsmResolver/Emulation/Invocation/DefaultInvokers.cs",
+        "https://github.com/Washi1337/Echo/blob/29b55db972929240c21fe2cd2c20f120f0cf901f/LICENSE.md",
+        "https://nuget.washi.dev/v3/index.json"
+      ],
+      "execution_boundary": "Metadata/IL graph processing only in the optional generated static probe. No target invocation, reflection loading or emulation fallback; dependency restoration is a separate explicit authored-probe build step.",
+      "previous_review": {
+        "version": null,
+        "source_pin": null,
+        "date": "2026-10-25",
+        "selection": "deferred"
+      },
+      "license": "LGPL-3.0; dependencies retain their own licenses (dnlib 4.5.0 is MIT)",
+      "review_scope": "Pinned source and actual package API inspected; optional dnlib graph execution exercised on authored fixtures. Other backends and general emulation were not locally validated."
+    },
+    {
+      "id": "dnspyex",
+      "name": "dnSpyEx",
+      "kind": "application",
+      "selection": "conditional",
+      "repository_url": "https://github.com/dnSpyEx/dnSpy",
+      "formats": [
+        ".NET assemblies"
+      ],
+      "role": "Human assembly browsing/debugging when the task requires it.",
+      "capabilities": [
+        "Interactive managed inspection",
+        "Runtime debugging",
+        "Assembly editing"
+      ],
+      "limitations": [
+        "Unique debugger value entails target execution",
+        "Editing changes artifacts and is outside ordinary static review",
+        "GPLv3"
+      ],
+      "reviewed_date": "2026-10-25",
+      "reviewed_version": "v6.6.0",
+      "source_pin": "v6.6.0",
+      "executable_names": [
+        "dnSpy"
+      ],
+      "sources": [
+        "https://github.com/dnSpyEx/dnSpy/releases/tag/v6.6.0"
+      ],
+      "execution_boundary": "Static browsing may support a scoped review. Debugging, loading, editing and runtime reflection need the actual task authority and execution boundary."
+    },
+    {
+      "id": "ilspy-mcp",
+      "name": "ILSpy-MCP",
+      "kind": "bridge",
+      "selection": "deferred",
+      "repository_url": "https://github.com/cervonwong/ILSpy-MCP",
+      "formats": [
+        ".NET assemblies"
+      ],
+      "role": "Managed bridge candidate with reviewed coverage limitations.",
+      "capabilities": [
+        "Managed inventory and decompilation",
+        "Method and type queries"
+      ],
+      "limitations": [
+        "Reviewed type-disassembly implementation emits method headers only",
+        "Overloaded method names are rejected without a signature selector",
+        "Uses ILSpy engine 10.0.0.8330; direct current CLI is preferred for exact-member/full-IL work"
+      ],
+      "reviewed_date": "2026-10-25",
+      "reviewed_version": "v1.2.1",
+      "source_pin": "44ce0566369daad4a3db7b9918df0c518a346c9c",
+      "executable_names": [],
+      "sources": [
+        "https://github.com/cervonwong/ILSpy-MCP/blob/44ce0566369daad4a3db7b9918df0c518a346c9c/Infrastructure/Decompiler/ILSpyDisassemblyService.cs"
+      ],
+      "execution_boundary": "Static analysis only under the selected case; inspect actual help/schema before invoking. No automatic installation or target execution."
+    },
+    {
+      "id": "repythonnet-mcp",
+      "name": "RePythonNET-MCP",
+      "kind": "bridge",
+      "selection": "deferred",
+      "repository_url": "https://github.com/SEKOIA-IO/RePythonNET-MCP",
+      "formats": [
+        ".NET assemblies"
+      ],
+      "role": "Managed analysis bridge research reference.",
+      "capabilities": [
+        "Managed analysis tools",
+        "Patch/save capabilities"
+      ],
+      "limitations": [
+        "Small reviewed history and no GitHub release",
+        "Mixed MIT Python and GPL bundled dnSpy licensing",
+        "Mutation capabilities and dependency provenance require review"
+      ],
+      "reviewed_date": "2026-10-25",
+      "reviewed_version": null,
+      "source_pin": null,
+      "executable_names": [],
+      "sources": [
+        "https://github.com/SEKOIA-IO/RePythonNET-MCP"
+      ],
+      "execution_boundary": "Static analysis only under the selected case; inspect actual help/schema before invoking. No automatic installation or target execution."
+    },
+    {
+      "id": "dnlib",
+      "name": "dnlib",
+      "kind": "library",
+      "selection": "conditional",
+      "repository_url": "https://github.com/0xd4d/dnlib",
+      "formats": [
+        "PE/CLI",
+        ".NET metadata"
+      ],
+      "role": "Alternate metadata reader when a specific parser gap warrants it.",
+      "capabilities": [
+        "Managed metadata and CIL reading/writing"
+      ],
+      "limitations": [
+        "Mostly overlaps Cecil in this workflow",
+        "Writing APIs are not needed for ordinary evidence collection",
+        "Validate any parser difference against the original bytes"
+      ],
+      "reviewed_date": "2026-10-25",
+      "reviewed_version": null,
+      "source_pin": null,
+      "executable_names": [],
+      "sources": [
+        "https://github.com/0xd4d/dnlib"
+      ],
+      "execution_boundary": "Static analysis only under the selected case; inspect actual help/schema before invoking. No automatic installation or target execution."
+    },
+    {
+      "id": "de4dotex",
+      "name": "de4dotEx",
+      "kind": "application",
+      "selection": "deferred",
+      "repository_url": "https://github.com/OpencoreX/de4dotEx",
+      "formats": [
+        "obfuscated .NET assemblies"
+      ],
+      "role": "Specialist deobfuscation research reference.",
+      "capabilities": [
+        "Obfuscator-specific transformations"
+      ],
+      "limitations": [
+        "Upstream warns that some paths can execute arbitrary target code",
+        "Not a default static-analysis fallback",
+        "Transformed output needs its own provenance and semantic comparison"
+      ],
+      "reviewed_date": "2026-10-25",
+      "reviewed_version": null,
+      "source_pin": null,
+      "executable_names": [],
+      "sources": [
+        "https://github.com/OpencoreX/de4dotEx"
+      ],
+      "execution_boundary": "Do not invoke as part of ordinary static recovery. Any isolated dynamic deobfuscation requires explicit target-execution scope and a reviewed environment."
+    },
+    {
+      "id": "r2ai",
+      "name": "r2ai / decai",
+      "kind": "application",
+      "selection": "deferred",
+      "repository_url": "https://github.com/radareorg/r2ai",
+      "formats": [
+        "radare2-supported formats"
+      ],
+      "role": "Model-assisted radare2 interpretation when that engine is selected.",
+      "capabilities": [
+        "Function explanations",
+        "Suggested pseudocode",
+        "Local/remote model integration"
+      ],
+      "limitations": [
+        "Adds another model layer rather than independent byte evidence",
+        "decai is included in this repository rather than a separate verified repository",
+        "Host radare2 presence does not prove plugin availability"
+      ],
+      "reviewed_date": "2026-10-25",
+      "reviewed_version": null,
+      "source_pin": null,
+      "executable_names": [],
+      "sources": [
+        "https://github.com/radareorg/r2ai"
+      ],
+      "execution_boundary": "A model/plugin layer is not independently verified decompilation. Check provider data handling and actual tool/mutation scope before invocation."
+    },
+    {
+      "id": "remcp",
+      "name": "remcp",
+      "kind": "bridge",
+      "selection": "deferred",
+      "repository_url": "https://github.com/Mnehmos/mnehmos.reverse-engineer.mcp",
+      "formats": [
+        "PE",
+        "ELF",
+        "thin Mach-O",
+        "raw",
+        "JVM",
+        ".NET metadata"
+      ],
+      "role": "Evidence-envelope and cache-design research reference.",
+      "capabilities": [
+        "Disassembly and cross-build fingerprints",
+        "JVM decompilation",
+        "Evidence provenance and content-addressed caches"
+      ],
+      "limitations": [
+        "Very small reviewed history",
+        "No native decompiler",
+        ".NET support is metadata inspection",
+        "Function bounds and indirect dispatch can remain estimated/unresolved"
+      ],
+      "reviewed_date": "2026-10-25",
+      "reviewed_version": null,
+      "source_pin": null,
+      "executable_names": [],
+      "sources": [
+        "https://github.com/Mnehmos/mnehmos.reverse-engineer.mcp"
+      ],
+      "execution_boundary": "Static analysis only under the selected case; inspect actual help/schema before invoking. No automatic installation or target execution."
+    },
+    {
+      "id": "biopsy-bench",
+      "name": "BIOPSY-Bench",
+      "kind": "benchmark",
+      "selection": "reference",
+      "repository_url": "https://github.com/CLAY-JYB/BIOPSY-Bench",
+      "formats": [
+        "authored native/firmware challenge artifacts"
+      ],
+      "role": "Deterministic outcome-verifier ideas for future benchmarking.",
+      "capabilities": [
+        "Harbor task packages with separate agent instructions, held-out solution and verifier",
+        "Patch-diffing, protocol, protection and firmware challenge families",
+        "Deterministic task-specific outcome verification"
+      ],
+      "limitations": [
+        "GPL-3.0 benchmark material and separate payload licenses require preservation when reusing files",
+        "Executable container workloads are not a ready-made Windows/.NET consumer-binding evaluation",
+        "Reuse selected task structure; do not treat public oracle files as independently verified binary truth"
+      ],
+      "reviewed_date": "2026-10-26",
+      "reviewed_version": "Pinned source; no GitHub release",
+      "source_pin": "2bde1a149041124869cc6018482e50e99da060f3",
+      "executable_names": [],
+      "sources": [
+        "https://github.com/CLAY-JYB/BIOPSY-Bench/blob/2bde1a149041124869cc6018482e50e99da060f3/README.md",
+        "https://github.com/CLAY-JYB/BIOPSY-Bench/blob/2bde1a149041124869cc6018482e50e99da060f3/LICENSE",
+        "https://github.com/CLAY-JYB/BIOPSY-Bench/blob/2bde1a149041124869cc6018482e50e99da060f3/patch-diffing/php-8.3.16-enum-constant-uaf/tests/test.sh"
+      ],
+      "execution_boundary": "Reference methodology only. A benchmark needs a separately scoped isolated task set and executable-artifact review.",
+      "review_scope": "Pinned upstream documentation and selected source/tests; external engine not installed or executed by this review.",
+      "license": "GPL-3.0 benchmark material; embedded third-party licenses retained"
+    },
+    {
+      "id": "ghidra-cli",
+      "name": "Ghidra CLI",
+      "kind": "application",
+      "selection": "deferred",
+      "repository_url": "https://github.com/akiselev/ghidra-cli",
+      "formats": [
+        "Ghidra-supported formats"
+      ],
+      "role": "Warm-process JSON and job-control design reference.",
+      "capabilities": [
+        "Persistent Java bridge",
+        "Batch operations and JSON",
+        "Queries, cancellation and control plane"
+      ],
+      "limitations": [
+        "Windows host support was not established by the reviewed README",
+        "Overlaps official PyGhidra and chosen MCP bridge",
+        "Patching and script-execution capabilities exist"
+      ],
+      "reviewed_date": "2026-10-25",
+      "reviewed_version": null,
+      "source_pin": null,
+      "executable_names": [],
+      "sources": [
+        "https://github.com/akiselev/ghidra-cli"
+      ],
+      "execution_boundary": "Static analysis only under the selected case; inspect actual help/schema before invoking. No automatic installation or target execution."
+    },
+    {
+      "id": "folderdiffil",
+      "name": "FolderDiffIL4DotNet",
+      "kind": "application",
+      "selection": "deferred",
+      "repository_url": "https://github.com/Widthdom/FolderDiffIL4DotNet",
+      "formats": [
+        ".NET assembly directories"
+      ],
+      "role": "IL-aware folder-comparison research candidate.",
+      "capabilities": [
+        "Assembly directory comparisons",
+        "IL normalization"
+      ],
+      "limitations": [
+        "Small reviewed adoption",
+        "Normalization needs validation against exact delta requirements",
+        "No automatic equivalence claim from normalized equality"
+      ],
+      "reviewed_date": "2026-10-25",
+      "reviewed_version": null,
+      "source_pin": null,
+      "executable_names": [],
+      "sources": [
+        "https://github.com/Widthdom/FolderDiffIL4DotNet"
+      ],
+      "execution_boundary": "Static analysis only under the selected case; inspect actual help/schema before invoking. No automatic installation or target execution."
+    },
+    {
+      "id": "radare2",
+      "name": "radare2",
+      "kind": "application",
+      "selection": "conditional",
+      "repository_url": "https://github.com/radareorg/radare2",
+      "formats": [
+        "engine-supported native formats"
+      ],
+      "role": "Alternative command-line native analysis when already appropriate.",
+      "capabilities": [
+        "Disassembly",
+        "Binary metadata and cross-references",
+        "Scriptable native inspection"
+      ],
+      "limitations": [
+        "No current version-specific capability audit in this package",
+        "Debug/write/script operations need separate scope",
+        "Choose a primary engine based on actual format and evidence needs"
+      ],
+      "reviewed_date": "2026-10-25",
+      "reviewed_version": null,
+      "source_pin": null,
+      "executable_names": [
+        "r2"
+      ],
+      "sources": [
+        "https://github.com/radareorg/radare2"
+      ],
+      "execution_boundary": "Static analysis only under the selected case; inspect actual help/schema before invoking. No automatic installation or target execution."
+    },
+    {
+      "id": "rizin-cutter",
+      "name": "Rizin / Cutter",
+      "kind": "application",
+      "selection": "reference",
+      "repository_url": "https://github.com/rizinorg/cutter",
+      "formats": [
+        "Rizin-supported native formats"
+      ],
+      "role": "Alternative interactive native-analysis ecosystem.",
+      "capabilities": [
+        "Native analysis interface",
+        "Rizin-backed inspection"
+      ],
+      "limitations": [
+        "Mentioned during discovery but not reviewed to version-specific depth",
+        "Not an implemented adapter or installed-tool claim",
+        "Evaluate only for a concrete corpus need"
+      ],
+      "reviewed_date": "2026-10-25",
+      "reviewed_version": null,
+      "source_pin": null,
+      "executable_names": [],
+      "sources": [
+        "https://github.com/rizinorg/cutter"
+      ],
+      "execution_boundary": "Static analysis only under the selected case; inspect actual help/schema before invoking. No automatic installation or target execution."
+    },
+    {
+      "kind": "benchmark",
+      "selection": "reference",
+      "reviewed_date": "2026-10-26",
+      "reviewed_version": "Pinned source; no GitHub release",
+      "executable_names": [],
+      "review_scope": "Pinned upstream source/docs/tests inspected; no corpus, engine or harness execution.",
+      "execution_boundary": "Reference and selected fixture reuse only. Review exact licenses and sources; keep target execution and public workloads separately scoped.",
+      "id": "agentre-bench",
+      "name": "AgentRE-Bench",
+      "repository_url": "https://github.com/agentrebench/AgentRE-Bench",
+      "formats": [
+        "ELF native tasks",
+        "Windows PE native tasks"
+      ],
+      "role": "Benchmark scorer and binary-isolation reference, subject to exact oracle verification.",
+      "capabilities": [
+        "Field-level known-answer scoring",
+        "Spurious-claim and extra-technique penalties",
+        "Task-specific binary isolation tests"
+      ],
+      "limitations": [
+        "Open issue 20 reports v3 binary/ground-truth inconsistency; not reproduced or resolved by this review",
+        "Malware-oriented corpus is not a routine workstation fixture or managed sink-binding benchmark",
+        "Public expected answers must remain outside solver input and need selected-artifact verification"
+      ],
+      "license": "MIT root; check specific payload and third-party licenses",
+      "source_pin": "654c4042bb0022b32b522769d99f76b103f5d504",
+      "sources": [
+        "https://github.com/agentrebench/AgentRE-Bench/blob/654c4042bb0022b32b522769d99f76b103f5d504/scorer.py",
+        "https://github.com/agentrebench/AgentRE-Bench/blob/654c4042bb0022b32b522769d99f76b103f5d504/tests/test_v3_binary_isolation.py",
+        "https://github.com/agentrebench/AgentRE-Bench/issues/20"
+      ],
+      "documented_gap_reason": "Issue 20 alleges oracle construction error; maintainer confirmation/correction not established. Missing XA-domain coverage reason is unknown."
+    },
+    {
+      "kind": "benchmark",
+      "selection": "reference",
+      "reviewed_date": "2026-10-26",
+      "reviewed_version": "Pinned source; no GitHub release",
+      "executable_names": [],
+      "review_scope": "Pinned upstream source/docs/tests inspected; no corpus, engine or harness execution.",
+      "execution_boundary": "Reference and selected fixture reuse only. Review exact licenses and sources; keep target execution and public workloads separately scoped.",
+      "id": "rea-lab",
+      "name": "rea-lab",
+      "repository_url": "https://github.com/pablodiazjorge/rea-lab",
+      "formats": [
+        "Windows PE comparison fixtures",
+        "Windows agent workflow benchmarks"
+      ],
+      "role": "Reusable benign native comparison fixtures, deterministic answer/evidence separation and Windows trial design.",
+      "capabilities": [
+        "Base/relocation/changed-constant/changed-callee C fixture",
+        "Independent oracle grading and authenticated evidence metrics",
+        "Windows smoke workflow and recorded toolchain identities"
+      ],
+      "limitations": [
+        "No committed compare-pair binaries or GitHub release at reviewed snapshot; build selected source in an authored workspace",
+        "Existing harness uses Claude Code and REA contracts; adapt only the needed local boundary",
+        "Upstream Ghidra 12.1.4/JDK21 pins differ from Ghidra12.2/JDK25; no current local compatibility claim"
+      ],
+      "license": "MIT code/configuration; CC BY 4.0 prose/results; retained third-party licenses",
+      "source_pin": "db3e90f60700cf7ad3d4149ddcc95a9389a63a2b",
+      "sources": [
+        "https://github.com/pablodiazjorge/rea-lab/blob/db3e90f60700cf7ad3d4149ddcc95a9389a63a2b/fixtures/compare-pairs/pair.c",
+        "https://github.com/pablodiazjorge/rea-lab/blob/db3e90f60700cf7ad3d4149ddcc95a9389a63a2b/docs/adr/0019-reuse-rea-evaluation.md",
+        "https://github.com/pablodiazjorge/rea-lab/blob/db3e90f60700cf7ad3d4149ddcc95a9389a63a2b/docs/adr/0018-benchmark-isolation.md",
+        "https://github.com/pablodiazjorge/rea-lab/blob/db3e90f60700cf7ad3d4149ddcc95a9389a63a2b/docs/adr/0013-licensing.md"
+      ],
+      "documented_gap_reason": "ADR0019 explains its 6.4-era computed-answer oracle adapter; current REA has richer selectors, so the historical limitation is not universal."
+    },
+    {
+      "id": "llvm-object-tools",
+      "name": "LLVM object tools",
+      "kind": "application",
+      "selection": "optional",
+      "repository_url": "https://github.com/llvm/llvm-project",
+      "formats": [
+        "COFF/PE",
+        "ELF",
+        "Mach-O",
+        "supported object archives"
+      ],
+      "role": "Native headers, sections, symbols, relocations, imports and selected raw-byte disassembly.",
+      "capabilities": [
+        "llvm-readobj metadata and format-specific dependency records",
+        "llvm-objdump raw-byte disassembly and address-range selection",
+        "COFF ordinary and delay imports through --coff-imports"
+      ],
+      "limitations": [
+        "No high-level decompilation or semantic-equivalence guarantee",
+        "Formats and command options have distinct coverage; do not assume ELF JSON options apply to COFF",
+        "--needed-libs alone omits COFF delay imports",
+        "Architecture, address interpretation and locally exercised formats must be recorded separately"
+      ],
+      "reviewed_date": "2026-10-26",
+      "reviewed_version": "LLVM 23.1.3",
+      "source_pin": "llvmorg-23.1.3",
+      "executable_names": [
+        "llvm-readobj",
+        "llvm-objdump"
+      ],
+      "sources": [
+        "https://github.com/llvm/llvm-project/blob/llvmorg-23.1.3/llvm/docs/CommandGuide/llvm-readobj.rst",
+        "https://github.com/llvm/llvm-project/blob/llvmorg-23.1.3/llvm/docs/CommandGuide/llvm-objdump.rst",
+        "https://github.com/llvm/llvm-project/blob/llvmorg-23.1.3/llvm/tools/llvm-readobj/COFFDumper.cpp",
+        "https://github.com/llvm/llvm-project/blob/llvmorg-23.1.3/llvm/LICENSE.TXT"
+      ],
+      "execution_boundary": "Known static object-tool operations with explicit executables and retained full raw output; no target execution or automatic installation.",
+      "review_scope": "Pinned upstream command/source/license review and actual version/help verification; native adapter receipts state each locally exercised format and operation.",
+      "license": "Apache-2.0 WITH LLVM-exception; component licenses also apply"
+    }
+  ],
+  "audit_summary": {
+    "original_entries": 31,
+    "added_reference_candidates": [
+      "agentre-bench",
+      "rea-lab"
+    ],
+    "current_source_review_existing_ids": [
+      "biopsy-bench",
+      "echo",
+      "ghidra",
+      "ilspy",
+      "leanrea",
+      "mono-cecil",
+      "pyghidra",
+      "rea"
+    ],
+    "retained_prior_review_entries": 23,
+    "source_receipts": "Private improvement case; do not package raw research or runtime evidence",
+    "decision_reference": "references/upstream-reuse.md",
+    "added_operational_candidates": [
+      "llvm-object-tools"
+    ]
+  }
+}

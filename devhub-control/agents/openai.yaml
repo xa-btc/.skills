@@ -1,0 +1,4 @@
+interface:
+  display_name: "DevHub Control"
+  short_description: "Safely query and update DevHub"
+  default_prompt: "Use $devhub-control to health-check and safely transport an explicit DevHub read or write."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "XA Review Extensive"
+  short_description: "Empirical full-stack XA review dossier"
+  default_prompt: "Use $xa-review-extensive to run a docs-only empirical review of this project and produce the complete evidence dossier."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "DevHub Reports"
+  short_description: "Govern grounded report and review packets"
+  default_prompt: "Use $devhub-reports to generate and govern this report packet, release draft, or formal saved review report from current evidence."

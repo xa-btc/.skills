@@ -1,0 +1,90 @@
+{
+  "schema_version": 1,
+  "profile_id": "replace-with-versioned-profile-id",
+  "protection_model": "client_obfuscation",
+  "project_root": "..",
+  "environment": {
+    "required": [],
+    "optional": [],
+    "secret": []
+  },
+  "artifacts": {
+    "unprotected": "artifacts/unprotected/Project.dll",
+    "protected": "artifacts/protected/Project.dll",
+    "package": "artifacts/release/Project.zip",
+    "evidence": "artifacts/evidence/protected-build.json"
+  },
+  "package": {
+    "protected_entry": "Project/Project.dll",
+    "allowed_entries": [
+      "Project/Project.dll",
+      "Project/LICENSE.txt"
+    ],
+    "required_notice_entries": [
+      "Project/LICENSE.txt"
+    ],
+    "forbidden_globs": [],
+    "max_entries": 2048,
+    "max_entry_uncompressed_bytes": 536870912,
+    "max_total_uncompressed_bytes": 2147483648
+  },
+  "private_probes": {
+    "path_environment_variable": "PROTECTION_PRIVATE_PROBES_FILE"
+  },
+  "license_review": {
+    "status": "replace-with-passed-after-review",
+    "evidence": "docs/encryption.md"
+  },
+  "map_archive": {
+    "required": true,
+    "receipt": "artifacts/evidence/map-archive-receipt.json"
+  },
+  "signing": {
+    "required": false
+  },
+  "private_inputs": [
+    "xapr/protector-config.xml"
+  ],
+  "commands": {
+    "restore": {
+      "argv": ["replace-with-build-tool", "restore"],
+      "cwd": ".",
+      "timeout_seconds": 900
+    },
+    "compile": {
+      "argv": ["replace-with-build-tool", "compile", "{unprotected}"],
+      "cwd": ".",
+      "timeout_seconds": 1800
+    },
+    "pre_test": {
+      "argv": ["replace-with-test-tool", "pre-protection"],
+      "cwd": ".",
+      "timeout_seconds": 1800
+    },
+    "protect": {
+      "argv": ["replace-with-protector-tool", "protect", "{unprotected}", "{protected}"],
+      "cwd": ".",
+      "timeout_seconds": 1800
+    },
+    "archive_maps": {
+      "argv": ["replace-with-map-archive-tool", "archive"],
+      "cwd": ".",
+      "timeout_seconds": 900
+    },
+    "post_test": {
+      "argv": ["replace-with-test-tool", "protected-artifact", "{protected}"],
+      "cwd": ".",
+      "timeout_seconds": 1800
+    },
+    "package": {
+      "argv": ["replace-with-package-tool", "package", "{protected}", "{package}"],
+      "cwd": ".",
+      "timeout_seconds": 900
+    },
+    "release_verify": {
+      "argv": ["replace-with-test-tool", "release-package", "{package}"],
+      "cwd": ".",
+      "timeout_seconds": 1800
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "schema_version": 1,
+  "profile_id": "replace-with-active-profile-id",
+  "created_utc": "YYYY-MM-DDTHH:MM:SSZ",
+  "archive_reference": "replace-with-non-secret-restricted-store-reference",
+  "archived_map_count": 1,
+  "map_sha256": [
+    "replace-with-lowercase-sha256-without-map-names-or-contents"
+  ]
+}

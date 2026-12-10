@@ -1,0 +1,4 @@
+interface:
+  display_name: "Browser Extension Creator"
+  short_description: "Build and test extensions locally in Brave"
+  default_prompt: "Use $browser-extension-creator to build an Brave extension with a matching toolbar icon."

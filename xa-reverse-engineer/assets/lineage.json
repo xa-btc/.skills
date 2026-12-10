@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "copied_local_helpers": [
+    {
+      "path": "scripts/scaffold_sig_probe.py",
+      "origin_skill": "dll-signature-recovery",
+      "origin_sha256": "3940c99d59fd6caded22dfe3324980d280207ae15aaba55221f24f19961db920",
+      "copied_unchanged": false,
+      "local_revision": "2.4.0",
+      "changes": "Preserves the original scanner output/identity controls and CSV schema2.0. Adds explicit generated source/build scope, a generation identity receipt, the bounded Cecil dependency operation and optional pinned Echo/dnlib flow operation with separate JSON reports. Original copied source hash remains above; external engines are dependencies, not copied implementation. Revision 2.4.0 captures SDK preflight through the shared invocation contract and binds its retained receipt; scanner semantics remain unchanged."
+    },
+    {
+      "path": "tests/test_scaffold_sig_probe.py",
+      "origin_skill": "dll-signature-recovery",
+      "origin_sha256": "4804c3b12f37c36ff12cd996dbd574fb9a41b48bfd976bc124804213fec0208c",
+      "copied_unchanged": false,
+      "changes": "Extended generated-source/optional-flow and project dependency/build-scope checks; original copied test identity remains above."
+    }
+  ],
+  "upstream_engines_bundled": false,
+  "note": "Locally maintained helper and tests; upstream engine libraries are external dependencies. Other workflows are synthesized in local references.",
+  "authored_components": [
+    {
+      "path": "assets/ManagedDependencies.cs",
+      "role": "Bounded explicit-root metadata/declaration projection over external Mono.Cecil; no CLR loader emulation."
+    },
+    {
+      "path": "assets/ManagedFlow.cs",
+      "role": "Bounded static value/consumer projection over external Echo/dnlib producer graphs; no target invocation or general emulator."
+    },
+    {
+      "path": "scripts/native_run.py",
+      "role": "Known LLVM/Ghidra static operations using shared analysis receipt/registration contracts."
+    },
+    {
+      "path": "assets/ghidra/XANativeExport.java",
+      "role": "Authored exporter over official Ghidra APIs, preserving function selection, raw instructions/xrefs, decompilation warnings and limits."
+    },
+    {
+      "path": "tests/build_managed_flow_fixtures.py",
+      "role": "Explicit opt-in build of bundled authored source/metadata fixtures; fixture DLLs are parsed, not target-executed."
+    },
+    {
+      "path": "tests/build_dependency_fixtures.py",
+      "role": "Explicit opt-in build of authored dependency universes; target metadata only."
+    },
+    {
+      "path": "scripts/invocation.py",
+      "role": "Versioned private streaming invocation capture with durable prelaunch records, explicit declared identities and terminal stream hashing."
+    },
+    {
+      "path": "scripts/managed_il.py",
+      "role": "Fresh authored ILSpy API helper generation/build and SHA-bound MethodDef IL selection, with complete capture and retained generations."
+    },
+    {
+      "path": "assets/TokenIl.cs",
+      "role": "Authored static projection over external ILSpy PEFile and ReflectionDisassembler; no target execution or new decompiler."
+    }
+  ]
+}

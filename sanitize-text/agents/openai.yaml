@@ -1,0 +1,4 @@
+interface:
+  display_name: "Sanitize Text"
+  short_description: "Clean text with optional symbols-only mode and edit summary"
+  default_prompt: "Use $sanitize-text to clean the following text into plain ASCII and summarize all actual changes. Fix grammar by default; if I specify symbols only, preserve grammar and wording and convert characters only."

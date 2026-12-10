@@ -1,0 +1,4 @@
+interface:
+  display_name: "XA Reverse Engineer"
+  short_description: "Indexed reverse engineering with a local evidence viewer"
+  default_prompt: "Use $xa-reverse-engineer on this path and goal, preserve the inputs, and produce indexed results with a local HTML viewer."

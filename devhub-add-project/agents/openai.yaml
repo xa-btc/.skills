@@ -1,0 +1,4 @@
+interface:
+  display_name: "DevHub Add Project"
+  short_description: "Register a local project safely in DevHub"
+  default_prompt: "Use $devhub-add-project with C:\\path\\to\\project to register it in DevHub."

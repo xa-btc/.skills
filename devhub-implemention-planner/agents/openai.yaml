@@ -1,0 +1,4 @@
+interface:
+  display_name: "DevHub Implementation Planner"
+  short_description: "Maintain a researched, backed-up implementation plan"
+  default_prompt: "Use $devhub-implemention-planner to research this project's implementation and fix tickets, back up and refresh docs/devhub implementation.md, retire verified older completion entries, and prioritize the quickest ready work."

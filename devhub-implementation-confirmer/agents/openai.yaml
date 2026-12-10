@@ -1,0 +1,4 @@
+interface:
+  display_name: "DevHub Implementation Confirmer"
+  short_description: "Classify DevHub tickets without making changes"
+  default_prompt: "Use $devhub-implementation-confirmer to inspect this DevHub AI review bundle and list only outstanding tickets and tickets that should be marked completed."

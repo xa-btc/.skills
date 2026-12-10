@@ -1,0 +1,224 @@
+// Authored metadata fixture generator. Build this source in a separate console
+// project referencing Mono.Cecil 0.11.6. Inputs must be the authored flow fixture.
+using Mono.Cecil;
+using Mono.Cecil.Cil;
+
+if (args.Length != 2 || File.Exists(args[1])) throw new ArgumentException("input authored fixture and fresh output required");
+using var assembly = AssemblyDefinition.ReadAssembly(new MemoryStream(File.ReadAllBytes(args[0]), writable: false));
+var module = assembly.MainModule;
+var owner = module.Types.Single(t => t.Name == "FlowFixture");
+var scan = owner.Methods.Single(m => m.Name == "ScanText");
+const string pattern = "48 8B 05 AA BB CC DD";
+MethodDefinition Add(string name, TypeReference result)
+{
+    var method = new MethodDefinition(name, MethodAttributes.Public | MethodAttributes.Static, result);
+    owner.Methods.Add(method);
+    return method;
+}
+var initial = Add("InitialLocal", module.TypeSystem.Int32);
+initial.Parameters.Add(new ParameterDefinition(module.TypeSystem.Boolean));
+initial.Body.InitLocals = true;
+initial.Body.Variables.Add(new VariableDefinition(module.TypeSystem.String));
+var use = Instruction.Create(OpCodes.Ldloc_0);
+foreach (var instruction in new[] { Instruction.Create(OpCodes.Ldarg_0), Instruction.Create(OpCodes.Brfalse, use), Instruction.Create(OpCodes.Ldstr, pattern), Instruction.Create(OpCodes.Stloc_0), use, Instruction.Create(OpCodes.Ldstr, "label"), Instruction.Create(OpCodes.Call, scan), Instruction.Create(OpCodes.Ret) })
+    initial.Body.Instructions.Add(instruction);
+
+var fakeType = new TypeDefinition("System", "Convert", TypeAttributes.Public | TypeAttributes.Abstract | TypeAttributes.Sealed, module.TypeSystem.Object);
+module.Types.Add(fakeType);
+var fakeDecode = new MethodDefinition("FromBase64String", MethodAttributes.Public | MethodAttributes.Static, new ArrayType(module.TypeSystem.Byte));
+fakeDecode.Parameters.Add(new ParameterDefinition(module.TypeSystem.String));
+fakeDecode.Body.Instructions.Add(Instruction.Create(OpCodes.Ldnull));
+fakeDecode.Body.Instructions.Add(Instruction.Create(OpCodes.Ret));
+fakeType.Methods.Add(fakeDecode);
+var encoded = owner.Methods.Single(m => m.Name == "Encoded");
+var utf8 = (MethodReference)encoded.Body.Instructions.Single(i => i.Operand is MethodReference m && m.Name == "get_UTF8").Operand;
+var getString = (MethodReference)encoded.Body.Instructions.Single(i => i.Operand is MethodReference m && m.Name == "GetString").Operand;
+var fake = Add("FakeFramework", module.TypeSystem.Int32);
+foreach (var instruction in new[] { Instruction.Create(OpCodes.Call, utf8), Instruction.Create(OpCodes.Ldstr, "NDggOEIgMDUgQUEgQkIgQ0MgREQ="), Instruction.Create(OpCodes.Call, fakeDecode), Instruction.Create(OpCodes.Callvirt, getString), Instruction.Create(OpCodes.Ldstr, "label"), Instruction.Create(OpCodes.Call, scan), Instruction.Create(OpCodes.Ret) })
+    fake.Body.Instructions.Add(instruction);
+
+var huge = Add("Huge", module.TypeSystem.Void);
+for (var i = 0; i < 20001; i++) huge.Body.Instructions.Add(Instruction.Create(OpCodes.Nop));
+huge.Body.Instructions.Add(Instruction.Create(OpCodes.Ret));
+var malformed = Add("MalformedStack", module.TypeSystem.Int32);
+malformed.Body.Instructions.Add(Instruction.Create(OpCodes.Call, scan));
+malformed.Body.Instructions.Add(Instruction.Create(OpCodes.Ret));
+var unreachable = Add("Unreachable", module.TypeSystem.Int32);
+var real = Instruction.Create(OpCodes.Ldstr, pattern);
+foreach (var instruction in new[] { Instruction.Create(OpCodes.Br, real), Instruction.Create(OpCodes.Ldstr, "AA BB CC DD EE"), Instruction.Create(OpCodes.Ldstr, "label"), Instruction.Create(OpCodes.Call, scan), Instruction.Create(OpCodes.Ret), real, Instruction.Create(OpCodes.Ldstr, "label"), Instruction.Create(OpCodes.Call, scan), Instruction.Create(OpCodes.Ret) })
+    unreachable.Body.Instructions.Add(instruction);
+// Effective values at CLI storage boundaries differ from the raw Int32 producer.
+foreach (var row in new[] { ("NarrowU1", module.TypeSystem.Byte, 257), ("NarrowI1", module.TypeSystem.SByte, 255), ("NarrowI2", module.TypeSystem.Int16, 65535), ("NarrowChar", module.TypeSystem.Char, 65537) })
+{
+    var method = Add(row.Item1, module.TypeSystem.Int32);
+    method.Body.Variables.Add(new VariableDefinition(row.Item2));
+    foreach (var instruction in new[] { Instruction.Create(OpCodes.Ldc_I4, row.Item3), Instruction.Create(OpCodes.Stloc_0), Instruction.Create(OpCodes.Ldloc_0), Instruction.Create(OpCodes.Ret) }) method.Body.Instructions.Add(instruction);
+}
+var byteParameter = Add("ByteParameter", module.TypeSystem.Int32);
+byteParameter.Parameters.Add(new ParameterDefinition(module.TypeSystem.Byte));
+byteParameter.Body.Instructions.Add(Instruction.Create(OpCodes.Ldarg_0));
+byteParameter.Body.Instructions.Add(Instruction.Create(OpCodes.Ret));
+var byteCall = Add("ByteCall", module.TypeSystem.Int32);
+foreach (var instruction in new[] { Instruction.Create(OpCodes.Ldc_I4, 257), Instruction.Create(OpCodes.Call, byteParameter), Instruction.Create(OpCodes.Ret) }) byteCall.Body.Instructions.Add(instruction);
+var byteStore = Add("ByteStoreParameter", module.TypeSystem.Int32);
+byteStore.Parameters.Add(new ParameterDefinition(module.TypeSystem.Byte));
+foreach (var instruction in new[] { Instruction.Create(OpCodes.Ldc_I4, 257), Instruction.Create(OpCodes.Starg_S, byteStore.Parameters[0]), Instruction.Create(OpCodes.Ldarg_0), Instruction.Create(OpCodes.Ret) }) byteStore.Body.Instructions.Add(instruction);
+var byteReturn = Add("ByteReturn", module.TypeSystem.Byte);
+byteReturn.Body.Instructions.Add(Instruction.Create(OpCodes.Ldc_I4, 257));
+byteReturn.Body.Instructions.Add(Instruction.Create(OpCodes.Ret));
+var byteReturnCall = Add("ByteReturnCall", module.TypeSystem.Int32);
+byteReturnCall.Body.Instructions.Add(Instruction.Create(OpCodes.Call, byteReturn));
+byteReturnCall.Body.Instructions.Add(Instruction.Create(OpCodes.Ret));
+var unsignedReturn = Add("UnsignedReturn", module.TypeSystem.UInt32);
+unsignedReturn.Body.Instructions.Add(Instruction.Create(OpCodes.Ldc_I4_M1));
+unsignedReturn.Body.Instructions.Add(Instruction.Create(OpCodes.Ret));
+var invalidDeadLocal = Add("InvalidDeadLocal", module.TypeSystem.Int32);
+invalidDeadLocal.Body.Variables.Add(new VariableDefinition(module.TypeSystem.Int32));
+foreach (var instruction in new[] { Instruction.Create(OpCodes.Ldstr, "not an integer"), Instruction.Create(OpCodes.Stloc_0), Instruction.Create(OpCodes.Ldstr, pattern), Instruction.Create(OpCodes.Ldstr, "label"), Instruction.Create(OpCodes.Call, scan), Instruction.Create(OpCodes.Ret) }) invalidDeadLocal.Body.Instructions.Add(instruction);
+var invalidExtra = Add("InvalidExtraAtReturn", module.TypeSystem.String);
+foreach (var instruction in new[] { Instruction.Create(OpCodes.Ldstr, "extra"), Instruction.Create(OpCodes.Ldstr, "value"), Instruction.Create(OpCodes.Ret) }) invalidExtra.Body.Instructions.Add(instruction);
+var consumeInt = Add("ConsumeInt", module.TypeSystem.Void);
+consumeInt.Parameters.Add(new ParameterDefinition(module.TypeSystem.Int32));
+consumeInt.Body.Instructions.Add(Instruction.Create(OpCodes.Ret));
+var consumeFloat = Add("ConsumeFloat", module.TypeSystem.Void);
+consumeFloat.Parameters.Add(new ParameterDefinition(module.TypeSystem.Single));
+consumeFloat.Body.Instructions.Add(Instruction.Create(OpCodes.Ret));
+foreach (var pair in new[] { ("InvalidTypedCall", consumeInt), ("InvalidFloatCall", consumeFloat) })
+{
+    var method = Add(pair.Item1, module.TypeSystem.Int32);
+    foreach (var instruction in new[] { Instruction.Create(OpCodes.Ldstr, "not a number"), Instruction.Create(OpCodes.Call, pair.Item2), Instruction.Create(OpCodes.Ldstr, pattern), Instruction.Create(OpCodes.Ldstr, "label"), Instruction.Create(OpCodes.Call, scan), Instruction.Create(OpCodes.Ret) }) method.Body.Instructions.Add(instruction);
+}
+var invalidReturn = Add("InvalidTypedReturn", module.TypeSystem.Int32);
+invalidReturn.Body.Instructions.Add(Instruction.Create(OpCodes.Ldstr, "not a number"));
+invalidReturn.Body.Instructions.Add(Instruction.Create(OpCodes.Ret));
+var invalidArgument = Add("InvalidDeadArgument", module.TypeSystem.Int32);
+invalidArgument.Parameters.Add(new ParameterDefinition(module.TypeSystem.Int32));
+foreach (var instruction in new[] { Instruction.Create(OpCodes.Ldstr, "not a number"), Instruction.Create(OpCodes.Starg_S, invalidArgument.Parameters[0]), Instruction.Create(OpCodes.Ldstr, pattern), Instruction.Create(OpCodes.Ldstr, "label"), Instruction.Create(OpCodes.Call, scan), Instruction.Create(OpCodes.Ret) }) invalidArgument.Body.Instructions.Add(instruction);
+var numberField = new FieldDefinition("Number", FieldAttributes.Public | FieldAttributes.Static, module.TypeSystem.Int32);
+owner.Fields.Add(numberField);
+var invalidField = Add("InvalidDeadIntegerField", module.TypeSystem.Int32);
+foreach (var instruction in new[] { Instruction.Create(OpCodes.Ldstr, "not a number"), Instruction.Create(OpCodes.Stsfld, numberField), Instruction.Create(OpCodes.Ldstr, pattern), Instruction.Create(OpCodes.Ldstr, "label"), Instruction.Create(OpCodes.Call, scan), Instruction.Create(OpCodes.Ret) }) invalidField.Body.Instructions.Add(instruction);
+var textField = owner.Fields.Single(f => f.Name == "Field");
+var invalidStringField = Add("InvalidStringField", module.TypeSystem.Void);
+foreach (var instruction in new[] { Instruction.Create(OpCodes.Ldc_I4, 42), Instruction.Create(OpCodes.Stsfld, textField), Instruction.Create(OpCodes.Ret) }) invalidStringField.Body.Instructions.Add(instruction);
+var convert = (MethodReference)encoded.Body.Instructions.Single(i => i.Operand is MethodReference m && m.Name == "FromBase64String").Operand;
+foreach (var row in new[] { ("InvalidUtf8", utf8, "4ICA"), ("InvalidUtf16", new MethodReference("get_Unicode", utf8.ReturnType, utf8.DeclaringType), "AQ==") })
+{
+    var method = Add(row.Item1, module.TypeSystem.String);
+    foreach (var instruction in new[] { Instruction.Create(OpCodes.Call, row.Item2), Instruction.Create(OpCodes.Ldstr, row.Item3), Instruction.Create(OpCodes.Call, convert), Instruction.Create(OpCodes.Callvirt, getString), Instruction.Create(OpCodes.Ret) }) method.Body.Instructions.Add(instruction);
+}
+var replace = new MethodReference("Replace", module.TypeSystem.String, module.TypeSystem.String) { HasThis = true };
+replace.Parameters.Add(new ParameterDefinition(module.TypeSystem.String));
+replace.Parameters.Add(new ParameterDefinition(module.TypeSystem.String));
+var expansion = Add("BoundedExpansion", module.TypeSystem.String);
+foreach (var instruction in new[] { Instruction.Create(OpCodes.Ldstr, new string('x', 257)), Instruction.Create(OpCodes.Ldstr, "x"), Instruction.Create(OpCodes.Ldstr, new string('y', 256)), Instruction.Create(OpCodes.Callvirt, replace), Instruction.Create(OpCodes.Ret) }) expansion.Body.Instructions.Add(instruction);
+var nullReplacement = Add("NullReplacement", module.TypeSystem.String);
+foreach (var instruction in new[] { Instruction.Create(OpCodes.Ldstr, "aba"), Instruction.Create(OpCodes.Ldstr, "a"), Instruction.Create(OpCodes.Ldnull), Instruction.Create(OpCodes.Callvirt, replace), Instruction.Create(OpCodes.Ret) }) nullReplacement.Body.Instructions.Add(instruction);
+// The independent review observed different malformed-UTF8 replacement on real
+// Framework4 and modern.NET. This metadata fixture explicitly names mscorlib4.
+var framework4 = new AssemblyNameReference("mscorlib", new Version(4, 0, 0, 0)) { PublicKeyToken = Convert.FromHexString("b77a5c561934e089") };
+module.AssemblyReferences.Add(framework4);
+var encoding4 = new TypeReference("System.Text", "Encoding", module, framework4);
+var convert4 = new TypeReference("System", "Convert", module, framework4);
+var utf84 = new MethodReference("get_UTF8", encoding4, encoding4);
+var base644 = new MethodReference("FromBase64String", new ArrayType(module.TypeSystem.Byte), convert4);
+base644.Parameters.Add(new ParameterDefinition(module.TypeSystem.String));
+var getString4 = new MethodReference("GetString", module.TypeSystem.String, encoding4) { HasThis = true };
+getString4.Parameters.Add(new ParameterDefinition(new ArrayType(module.TypeSystem.Byte)));
+foreach (var row in new[] { ("Framework4InvalidUtf8", "4ICA"), ("Framework4ValidUtf8", "4piD") })
+{
+    var method = Add(row.Item1, module.TypeSystem.String);
+    foreach (var instruction in new[] { Instruction.Create(OpCodes.Call, utf84), Instruction.Create(OpCodes.Ldstr, row.Item2), Instruction.Create(OpCodes.Call, base644), Instruction.Create(OpCodes.Callvirt, getString4), Instruction.Create(OpCodes.Ret) }) method.Body.Instructions.Add(instruction);
+}
+// CLR strings contain UTF-16 code units, including unmatched surrogates. JSON
+// scalar strings cannot silently stand in for these exact runtime values.
+foreach (var row in new[] { ("Utf16High", "\uD800"), ("Utf16Low", "\uDC00"), ("Utf16Mixed", "A\uD800B\uDC00C"), ("Utf16Pair", "\U0001F600"), ("Utf16Replacement", "\uFFFD"), ("Utf16Ascii", "plain"), ("Utf16LiteralEscape", "\\uD800"), ("Utf16AoB", "\uD80048 8B 05 AA BB CC DD\uDC00") })
+{
+    var method = Add(row.Item1, module.TypeSystem.String);
+    method.Body.Instructions.Add(Instruction.Create(OpCodes.Ldstr, row.Item2));
+    method.Body.Instructions.Add(Instruction.Create(OpCodes.Ret));
+}
+var utf16Argument = Add("Utf16Argument", module.TypeSystem.Void);
+foreach (var row in new[] { ("Utf16EvidenceAtLimit", "\uD800" + new string('a', 4095)), ("Utf16EvidenceOverLimit", new string('a', 4096) + "\uD800"), ("Utf16EvidenceOverValueLimit", new string('a', 65536) + "\uD800") })
+{
+    var method = Add(row.Item1, module.TypeSystem.String);
+    method.Body.Instructions.Add(Instruction.Create(OpCodes.Ldstr, row.Item2));
+    method.Body.Instructions.Add(Instruction.Create(OpCodes.Ret));
+}
+var longMetadataName = Add(new string('M', 65537), module.TypeSystem.Int32);
+longMetadataName.Body.Instructions.Add(Instruction.Create(OpCodes.Ldc_I4, 7));
+longMetadataName.Body.Instructions.Add(Instruction.Create(OpCodes.Ret));
+foreach (var instruction in new[] { Instruction.Create(OpCodes.Ldstr, "\uD800"), Instruction.Create(OpCodes.Ldstr, "label"), Instruction.Create(OpCodes.Call, scan), Instruction.Create(OpCodes.Pop), Instruction.Create(OpCodes.Ret) }) utf16Argument.Body.Instructions.Add(instruction);
+var utf16Field = Add("Utf16FieldStore", module.TypeSystem.Void);
+foreach (var instruction in new[] { Instruction.Create(OpCodes.Ldstr, "\uDC00"), Instruction.Create(OpCodes.Stsfld, textField), Instruction.Create(OpCodes.Ret) }) utf16Field.Body.Instructions.Add(instruction);
+var utf16Helper = Add("Utf16HelperCall", module.TypeSystem.String);
+utf16Helper.Body.Instructions.Add(Instruction.Create(OpCodes.Call, owner.Methods.Single(m => m.Name == "Utf16High")));
+utf16Helper.Body.Instructions.Add(Instruction.Create(OpCodes.Ret));
+var replaceChars = new MethodReference("Replace", module.TypeSystem.String, module.TypeSystem.String) { HasThis = true };
+replaceChars.Parameters.Add(new ParameterDefinition(module.TypeSystem.Char));
+replaceChars.Parameters.Add(new ParameterDefinition(module.TypeSystem.Char));
+foreach (var row in new[] { ("Utf16TransformHigh", "a", 97, 0xD800), ("Utf16TransformSplit", "\U0001F600", 0xD83D, 65), ("Utf16Repaired", "\uD800", 0xD800, 120) })
+{
+    var method = Add(row.Item1, module.TypeSystem.String);
+    foreach (var instruction in new[] { Instruction.Create(OpCodes.Ldstr, row.Item2), Instruction.Create(OpCodes.Ldc_I4, row.Item3), Instruction.Create(OpCodes.Ldc_I4, row.Item4), Instruction.Create(OpCodes.Callvirt, replaceChars), Instruction.Create(OpCodes.Ret) }) method.Body.Instructions.Add(instruction);
+}
+foreach (var row in new[] { ("Utf16JoinHighLow", "\uD800", "\uDC00", false), ("Utf16JoinReplacementFirst", "\uFFFD", "\uD800", false), ("Utf16JoinThenRepair", "\uD800", "\uFFFD", true) })
+{
+    var method = Add(row.Item1, module.TypeSystem.String);
+    method.Parameters.Add(new ParameterDefinition(module.TypeSystem.Boolean));
+    method.Body.Variables.Add(new VariableDefinition(module.TypeSystem.String));
+    var other = Instruction.Create(OpCodes.Ldstr, row.Item3);
+    var joined = Instruction.Create(OpCodes.Ldloc_0);
+    foreach (var instruction in new[] { Instruction.Create(OpCodes.Ldarg_0), Instruction.Create(OpCodes.Brfalse, other), Instruction.Create(OpCodes.Ldstr, row.Item2), Instruction.Create(OpCodes.Stloc_0), Instruction.Create(OpCodes.Br, joined), other, Instruction.Create(OpCodes.Stloc_0), joined }) method.Body.Instructions.Add(instruction);
+    if (row.Item4)
+    {
+        method.Body.Instructions.Add(Instruction.Create(OpCodes.Ldc_I4, 0xD800));
+        method.Body.Instructions.Add(Instruction.Create(OpCodes.Ldc_I4, 120));
+        method.Body.Instructions.Add(Instruction.Create(OpCodes.Callvirt, replaceChars));
+    }
+    method.Body.Instructions.Add(Instruction.Create(OpCodes.Ret));
+}
+// Metadata identities whose display names collide, plus signature-shape controls.
+TypeReference ModelRef(string ns, string name) => new(ns, name, module, module.TypeSystem.CoreLibrary);
+foreach (var variant in new[] { "Control", "OwnerCollision", "NestedOwner", "ParameterCollision", "ReturnCollision", "Instance", "ExplicitThis", "VarArg", "Generic", "WrongScope", "WrongToken", "WrongFacade", "WrongCulture", "NetstandardControl", "Modifier" })
+{
+    var modelOwner = variant == "OwnerCollision" ? ModelRef("", "System.String") : ModelRef("System", "String");
+    if (variant == "NestedOwner") modelOwner = new TypeReference("", "String", module, module.TypeSystem.CoreLibrary) { DeclaringType = ModelRef("", "System") };
+    if (variant == "WrongScope") modelOwner.Scope = new AssemblyNameReference("Untrusted.Core", new Version(1, 0, 0, 0));
+    if (variant == "WrongToken") modelOwner.Scope = new AssemblyNameReference("mscorlib", new Version(4, 0, 0, 0)) { PublicKeyToken = Convert.FromHexString("b03f5f7f11d50a3a") };
+    if (variant == "WrongFacade") modelOwner.Scope = new AssemblyNameReference("System.Text.Encoding.Extensions", new Version(4, 0, 0, 0)) { PublicKeyToken = Convert.FromHexString("b03f5f7f11d50a3a") };
+    if (variant == "WrongCulture") modelOwner.Scope = new AssemblyNameReference("mscorlib", new Version(4, 0, 0, 0)) { PublicKeyToken = Convert.FromHexString("b77a5c561934e089"), Culture = "fr" };
+    if (variant == "NetstandardControl") modelOwner.Scope = new AssemblyNameReference("netstandard", new Version(2, 1, 0, 0)) { PublicKeyToken = Convert.FromHexString("cc7b13ffcd2ddd51") };
+    if (modelOwner.Scope is AssemblyNameReference modelAssembly && !module.AssemblyReferences.Contains(modelAssembly)) module.AssemblyReferences.Add(modelAssembly);
+    TypeReference resultType = variant == "ReturnCollision" ? ModelRef("", "System.String") : module.TypeSystem.String;
+    TypeReference argumentType = variant == "ParameterCollision" ? ModelRef("", "System.String") : module.TypeSystem.String;
+    if (variant == "Modifier") argumentType = new OptionalModifierType(ModelRef("Example", "Marker"), argumentType);
+    var reference = new MethodReference("Concat", resultType, modelOwner) { HasThis = variant is "Instance" or "ExplicitThis", ExplicitThis = variant == "ExplicitThis" };
+    if (variant == "VarArg") reference.CallingConvention = MethodCallingConvention.VarArg;
+    if (variant == "Generic") reference.GenericParameters.Add(new GenericParameter("T", reference));
+    reference.Parameters.Add(new ParameterDefinition(argumentType));
+    reference.Parameters.Add(new ParameterDefinition(module.TypeSystem.String));
+    var method = Add("IdentityConcat" + variant, module.TypeSystem.String);
+    if (reference.HasThis) method.Body.Instructions.Add(Instruction.Create(OpCodes.Ldstr, "receiver"));
+    foreach (var instruction in new[] { Instruction.Create(OpCodes.Ldstr, "first"), Instruction.Create(OpCodes.Ldstr, "second"), Instruction.Create(OpCodes.Call, reference), Instruction.Create(OpCodes.Ret) }) method.Body.Instructions.Add(instruction);
+}
+foreach (var variant in new[] { "Control", "FacadeControl", "FactoryOwner", "FactoryReturn", "GetStringOwner", "GetStringParameter", "ConvertOwner", "ConvertReturn", "ConvertInstance", "FactoryInstance", "GetStringStatic" })
+{
+    var encodingType = ModelRef("System.Text", "Encoding");
+    if (variant == "FacadeControl") encodingType.Scope = new AssemblyNameReference("System.Text.Encoding", new Version(4, 0, 0, 0)) { PublicKeyToken = Convert.FromHexString("b03f5f7f11d50a3a") };
+    if (encodingType.Scope is AssemblyNameReference encodingAssembly && !module.AssemblyReferences.Contains(encodingAssembly)) module.AssemblyReferences.Add(encodingAssembly);
+    var fakeEncodingType = ModelRef("", "System.Text.Encoding");
+    var factory = new MethodReference("get_UTF8", variant == "FactoryReturn" ? fakeEncodingType : encodingType, variant == "FactoryOwner" ? fakeEncodingType : encodingType) { HasThis = variant == "FactoryInstance" };
+    var converter = new MethodReference("FromBase64String", variant == "ConvertReturn" ? new ArrayType(ModelRef("", "System.Byte")) : new ArrayType(module.TypeSystem.Byte), variant == "ConvertOwner" ? ModelRef("", "System.Convert") : ModelRef("System", "Convert")) { HasThis = variant == "ConvertInstance" };
+    converter.Parameters.Add(new ParameterDefinition(module.TypeSystem.String));
+    var decode = new MethodReference("GetString", module.TypeSystem.String, variant == "GetStringOwner" ? fakeEncodingType : encodingType) { HasThis = variant != "GetStringStatic" };
+    if (variant == "GetStringStatic") decode.Parameters.Add(new ParameterDefinition(encodingType));
+    decode.Parameters.Add(new ParameterDefinition(variant == "GetStringParameter" ? new ArrayType(ModelRef("", "System.Byte")) : new ArrayType(module.TypeSystem.Byte)));
+    var method = Add("IdentityEncoding" + variant, module.TypeSystem.String);
+    if (factory.HasThis) method.Body.Instructions.Add(Instruction.Create(OpCodes.Ldnull));
+    method.Body.Instructions.Add(Instruction.Create(OpCodes.Call, factory));
+    if (converter.HasThis) method.Body.Instructions.Add(Instruction.Create(OpCodes.Ldnull));
+    foreach (var instruction in new[] { Instruction.Create(OpCodes.Ldstr, "Zmlyc3RzZWNvbmQ="), Instruction.Create(OpCodes.Call, converter), Instruction.Create(OpCodes.Call, decode), Instruction.Create(OpCodes.Ret) }) method.Body.Instructions.Add(instruction);
+}
+using var output = new FileStream(args[1], FileMode.CreateNew, FileAccess.Write, FileShare.None);
+assembly.Write(output);

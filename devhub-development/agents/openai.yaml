@@ -1,0 +1,4 @@
+interface:
+  display_name: "DevHub Development"
+  short_description: "Run evidence-driven development workflows"
+  default_prompt: "Use $devhub-development with the applicable domain skill to continue this work from intent through verified delivery."

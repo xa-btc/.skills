@@ -1,0 +1,4 @@
+interface:
+  display_name: "Protect Proprietary Binaries"
+  short_description: "Obfuscate, encrypt, sign, and verify release builds"
+  default_prompt: "Use $protect-proprietary-binaries to design and verify protection for this proprietary release without embedding recoverable secrets."

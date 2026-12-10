@@ -1,0 +1,4 @@
+interface:
+  display_name: "Python Script Maintainer"
+  short_description: "Build and harden local Python automation"
+  default_prompt: "Use $python-script-maintainer to build, debug, document, or harden this local Python script."

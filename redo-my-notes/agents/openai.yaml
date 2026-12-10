@@ -1,0 +1,4 @@
+interface:
+  display_name: "Redo My Notes"
+  short_description: "Compact release, history, docs and Discord notes"
+  default_prompt: "Use $redo-my-notes to rewrite these notes as compact Discord-ready bullets in a text code block with visible **bold** markers and exact menu paths where known; default to this format unless I explicitly request another destination."

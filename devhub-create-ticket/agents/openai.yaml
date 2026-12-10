@@ -1,0 +1,4 @@
+interface:
+  display_name: "DevHub Create Ticket"
+  short_description: "Create verified DevHub tickets from evidence"
+  default_prompt: "Use $devhub-create-ticket to create one duplicate-checked DevHub ticket and verify its saved record."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "DevHub Knowledge"
+  short_description: "Consolidate evidence-backed project context"
+  default_prompt: "Use $devhub-knowledge to create bounded Codex context from these sources with provenance, freshness, and deduplication controls."

@@ -1,0 +1,4 @@
+interface:
+  display_name: "DevHub Interview"
+  short_description: "Clarify requests before filing DevHub tickets"
+  default_prompt: "Use $devhub-interview to clarify this request and produce an actionable ticket brief."

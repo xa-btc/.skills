@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Review Licensing"
+  short_description: "Review implementation uniqueness and relevant licenses"
+  default_prompt: "Use $project-review-licensing to compare my self-created, self-owned community project with similar repositories, prioritize meaningful implementation distinctiveness, and write the dated report with behavior-preserving before/after proposals and separate evidenced licensing observations."
