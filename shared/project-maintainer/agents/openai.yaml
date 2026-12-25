@@ -1,0 +1,4 @@
+interface:
+  display_name: "Project Maintainer"
+  short_description: "Organize projects and review releases, backups and hotfixes"
+  default_prompt: "Use $project-maintainer to audit this project and preview safe maintenance."

@@ -1,0 +1,46 @@
+# Project-owned private storage
+/Development/
+
+# Generated project output
+/build/
+/dist/
+/staging/
+/logs/
+/temp/
+/tmp/
+/backups/
+/snapshots/
+
+# Python
+.venv/
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+.coverage
+
+# Node
+node_modules/
+/coverage/
+
+# .NET and IDE local state
+.vs/
+*.user
+*.suo
+TestResults/
+
+# Machine-local configuration and private material
+.env
+.env.*
+!.env.example
+*.pfx
+*.p12
+*.key
+secrets.json
+appsettings.Local.json
+
+# Windows and macOS
+Thumbs.db
+Desktop.ini
+.DS_Store
+/xapr/

@@ -5,6 +5,36 @@
 # Use root-anchored exceptions and keep sibling files ignored.
 
 # Approved package paths
+!/shared/
+!/shared/project-maintainer/
+!/shared/project-maintainer/agents/
+!/shared/project-maintainer/assets/
+!/shared/project-maintainer/assets/templates/
+!/shared/project-maintainer/references/
+!/shared/project-maintainer/scripts/
+!/shared/project-maintainer/tests/
+!/shared/project-maintainer/SKILL.md
+!/shared/project-maintainer/agents/openai.yaml
+!/shared/project-maintainer/assets/templates/.gitignore
+!/shared/project-maintainer/assets/templates/AGENTS.md
+!/shared/project-maintainer/assets/templates/CHANGELOG.md
+!/shared/project-maintainer/assets/templates/README.md
+!/shared/project-maintainer/assets/templates/maintenance.json
+!/shared/project-maintainer/assets/templates/profiles.json
+!/shared/project-maintainer/references/PROJECT_MAINTAINER.md
+!/shared/project-maintainer/references/operator.md
+!/shared/project-maintainer/references/release-operations.md
+!/shared/project-maintainer/scripts/actions.py
+!/shared/project-maintainer/scripts/core.py
+!/shared/project-maintainer/scripts/handoff.py
+!/shared/project-maintainer/scripts/pm.py
+!/shared/project-maintainer/scripts/operator_review.py
+!/shared/project-maintainer/scripts/project_storage.py
+!/shared/project-maintainer/scripts/release.py
+!/shared/project-maintainer/scripts/release_cycle.py
+!/shared/project-maintainer/scripts/release_text.py
+!/shared/project-maintainer/scripts/workspace.py
+!/shared/project-maintainer/tests/acceptance.py
 !/SKILLS.md
 !/browser-extension-creator/
 !/browser-extension-creator/agents/

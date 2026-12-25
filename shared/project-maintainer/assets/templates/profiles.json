@@ -1,0 +1,17 @@
+{
+  "generic": {},
+  "python": {
+    "src/__init__.py": "",
+    "tests/test_import.py": "import unittest\nimport src\n\n\nclass ImportTest(unittest.TestCase):\n    def test_package(self):\n        self.assertTrue(src.__file__)\n"
+  },
+  "node": {
+    "src/index.js": "export {{}};\n",
+    "package.json": "{{\"name\":\"{slug}\",\"version\":\"{version}\",\"private\":true,\"type\":\"module\"}}\n"
+  },
+  "dotnet": {
+    "src/Library.csproj": "<Project Sdk=\"Microsoft.NET.Sdk\"><PropertyGroup><TargetFramework>net8.0</TargetFramework><Version>{version}</Version></PropertyGroup></Project>\n"
+  },
+  "web": {
+    "src/index.html": "<!doctype html><html lang=\"en\"><meta charset=\"utf-8\"><title>{title}</title></html>\n"
+  }
+}

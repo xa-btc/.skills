@@ -1,0 +1,38 @@
+{
+  "id": "",
+  "profile": "generic",
+  "storage": "project",
+  "versionSource": "VERSION",
+  "mirrors": [],
+  "channels": [
+    "dev",
+    "alpha",
+    "beta",
+    "prerelease",
+    "rc",
+    "stable"
+  ],
+  "preOne": "patch for routine changes, minor for larger features, major by explicit choice",
+  "numberedPreviews": true,
+  "numericOnly": true,
+  "changelogs": ["CHANGELOG.md"],
+  "publication": {},
+  "commands": {},
+  "public": [],
+  "protected": [
+    "xapr",
+    ".github"
+  ],
+  "moves": {},
+  "disposable": [],
+  "archive": {
+    "pins": [],
+    "retentionDays": {
+      "dev": 14,
+      "alpha": 14,
+      "beta": 90,
+      "rc": 90
+    }
+  },
+  "resources": []
+}
