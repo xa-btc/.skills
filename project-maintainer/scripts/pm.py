@@ -124,9 +124,9 @@ def batch(a):
 
 
 def execute(a):
+    a.root = safe(a.root)
     select(a)
     check(not a.bump or (a.action == "next" and not a.version), "Use --bump only with next and without --version")
-    a.root = safe(a.root)
     r = a.root
     m = a.mode
     check(r != Path(r.anchor), "Select a project, not a drive")

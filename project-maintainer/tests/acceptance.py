@@ -984,6 +984,31 @@ class Acceptance(unittest.TestCase):
         self.assertEqual(propose("1.0.1","prerelease",records)["display"], "1.0.1-prerelease.100")
         self.assertEqual(propose("1.0.2","prerelease",records)["iteration"], 1)
 
+    def test_cycle_progression_and_hotfix(self):
+        from release_cycle import identity, next_publication, lifecycle, sequence
+        rows = [(identity("1.0.0","stable"),"first",True,False)]
+        def next_id(phase, target="1.0.1"):
+            return next_publication(target, phase, rows)
+        for n in range(1, 139):
+            item = next_id("development")
+            self.assertEqual(item, next_id("development"))
+            self.assertEqual(item["display"], f"1.0.0-dev.{n:02d}")
+            rows.append((item,str(n),True,False))
+        pre = next_id("prerelease")
+        self.assertEqual(pre["display"], "1.0.0-prerelease.01")
+        self.assertEqual(pre["identifier"], "1.0.1-prerelease.1")
+        rows.append((pre,"tester",False,False))
+        self.assertRaises(ValueError, next_id, "development")
+        self.assertEqual(next_publication("1.0.1","prerelease",rows,"tester"),pre)
+        rows[-1] = (pre,"tester",True,False)
+        self.assertRaises(ValueError, next_id, "development")
+        rows.append((next_id("stable"),"patch",True,True))
+        self.assertRaises(ValueError, next_id, "prerelease")
+        self.assertEqual(next_id("prerelease","1.0.2")["display"], "1.0.0-prerelease.02")
+        self.assertEqual(sequence("1.0.2", rows)[1]["development"],138)
+        rows.append((next_id("stable","1.0.2"),"final",True,False))
+        self.assertEqual(next_id("development","1.0.3")["display"], "1.0.2-dev.01")
+
     def test_preview_and_source_guards(self):
         from operator_review import guarded_publish
         from actions import route

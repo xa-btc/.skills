@@ -12,17 +12,53 @@ def select(a):
     if a.menu:
         check(not a.json and all(f.isatty() for f in (sys.stdin, sys.stdout, sys.stderr)),
               "The menu needs a terminal. Use --action for automation.")
+        from core import config, current
+        from project_storage import publications
+        from release_cycle import lifecycle, sequence, next_publication, bump, numbers
+        settings = config(a.root)
+        target = current(a.root, settings)
+        numbered = settings.get("numberedPreviews") and settings.get("storage") == "project" and version(target)[1] == "stable" and len(version(target)[0]) == 3
+        rows = publications(a.root) if numbered else []
+        choices = CHOICES.copy()
         print("Local only. No publication. Preview unless --apply was supplied.")
-        print("Enter  Development     P  Prerelease     S  Stable")
-        print("N      Next version    H  Separate hotfix    Q  Cancel")
-        try:
-            answer = input("Select action > ").strip().lower()
-        except EOFError:
-            raise KeyboardInterrupt from None
+        if numbered:
+            stable, stem = lifecycle(rows)
+            if stable and numbers(target) <= numbers(stable):
+                print("Start development with package", bump(stable), "using the version command or verified N.")
+                choices = {"n":"next","h":"hotfix"}
+            else:
+                stem, counts = sequence(target, rows)
+                print("Stable", stable or "none", "| cycle", stem, "| package", target)
+                if counts["prerelease"]:
+                    choices[""] = choices.pop("p")
+                elif counts["development"]:
+                    del choices["s"]
+        detailed = True
+        while True:
+            for key, action in choices.items():
+                if action in ("next", "hotfix"):
+                    print(key.upper(), "Choose local version" if action == "next" else "Separate stable hotfix")
+                else:
+                    label = next_publication(target, action, rows)["display"] if numbered else target
+                    destination = route(settings, action)
+                    print(key.upper() or "Enter", action, label, destination["delivery"])
+                    if detailed:
+                        print("  ", destination.get("branch", ""), destination.get("audience", ""),
+                              {"development":"Source only. P starts testing at .01.",
+                               "prerelease":"Continue tester builds. Stable stays unchanged.",
+                               "stable":"Release the numeric package. Restart development at .01."}[action])
+            print("I Toggle details | Q Cancel | Only verified Push advances the phase.")
+            try:
+                answer = input("Select action > ").strip().lower()
+            except EOFError:
+                raise KeyboardInterrupt from None
+            if answer != "i":
+                break
+            detailed = not detailed
         if answer == "q":
             raise KeyboardInterrupt
-        check(answer in CHOICES, "Unknown action")
-        a.action = CHOICES[answer]
+        check(answer in choices, "Unknown action")
+        a.action = choices[answer]
     if a.mode == "prep":
         a.action = a.action or "development"
 

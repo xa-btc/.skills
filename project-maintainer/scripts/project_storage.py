@@ -69,6 +69,8 @@ def capture(root, plan, state):
                   files=files, commit=state["head"], digests=plan.get("downloads", {}))
     if "publicationId" in plan:
         record["publicationId"] = plan["publicationId"]
+        if (state.get("branch") or "").startswith("hotfix/"):
+            record["hotfix"] = True
     if not path.exists():
         create(path, encode(record))
     check(record == read(path), "Conflicting local source history")
@@ -128,12 +130,17 @@ def replace(stage, target, project, result):
 
 
 def publication_id(root, settings, action, target, retry=None):
-    from core import project_area, version
-    from release_cycle import propose
+    from core import version
+    from release_cycle import next_publication
     nums, phase, _ = version(target)
     if not (settings.get("numberedPreviews") and settings.get("storage") == "project"
             and len(nums) == 3 and phase == "stable"):
         return None
+    return next_publication(target, action, publications(root), retry)
+
+
+def publications(root):
+    from core import project_area
     store = inside(project_area(root), "Releases")
     issued = []
     for row in records(store):
@@ -142,5 +149,5 @@ def publication_id(root, settings, action, target, retry=None):
         if item:
             check(item["base"] == data["version"] and item["action"] == row["channel"],
                   "Publication record mismatch")
-            issued.append((item, data["build"], row["verified"]))
-    return propose(target, action, issued, retry)
+            issued.append((item, data["build"], row["verified"], data.get("hotfix", False)))
+    return issued

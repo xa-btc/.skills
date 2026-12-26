@@ -6,7 +6,7 @@ Inventory native commands, current version and mirrors, deploy triggers, archive
 
 | Prep choice | CLI action | Effect |
 |---|---|---|
-| Enter | development | Prepare local work. An optional later source push sends only the reviewed tree to the development destination. Keep downloads local. |
+| Enter | current phase | Continue development or, after the first verified tester Push, continue prerelease. Development sends reviewed source only. Prerelease includes tester downloads. |
 | P | prerelease | Prepare a tester build with a unique preview identifier. A later publisher selects the tester audience and leaves stable unchanged. |
 | S | stable | Prepare a numeric stable candidate. A later approved publication advances the stable destination and latest stable downloads. |
 | N | next | Start a new development version from the verified stable snapshot. Suggest the next patch or final revision. Offer minor and major explicitly. |
@@ -18,17 +18,25 @@ Use `python -B scripts/pm.py prep ROOT --menu` in an interactive terminal, or sp
 
 Use a numeric working base and separate public labels where the project supports this arrangement. Adoption leaves numbering off pending review. The new template enables `"numberedPreviews": true` for three-part numeric versions with project storage. For an existing project, review the updater, tag syntax, historical identifiers, branch policy and release script before enabling the setting. Multiple development branches share one counter per project, base and channel. Use a single publishing checkout or reconcile verified history across machines before allowing writes. Never assume a missing local archive means a public identifier is unused.
 
-| Verified event | Example visible version | Effect |
+After an ordinary stable Push of `1.0.0`, start the development phase automatically. The display stem stays at `1.0.0` until the next ordinary stable release. Keep the working package ahead of stable, for example `1.0.1`. Before the first stable, use the initial package as the display stem. A version edit needs separate approval. Never edit a shipped snapshot.
+
+| Operator choice | Verified result | Next Enter in Prep |
 |---|---|---|
-| First and second development Push | `0.3.1-dev.01`, `0.3.1-dev.02` | Source only. Show the label on the reviewed commit. No release or tag. |
-| First and second tester Push | `0.3.1-prerelease.01`, `0.3.1-prerelease.02` | Use a distinct prerelease tag and tester downloads. Leave latest stable alone. |
-| Stable Push | `0.3.1` | Publish the numeric version once. Offer the next local cycle after verification. |
+| Enter during development | `1.0.0-dev.01` source only | `1.0.0-dev.02` |
+| P after any number of development pushes | `1.0.0-prerelease.01` tester downloads | `1.0.0-prerelease.02` |
+| Enter during prerelease | Next tester number | Continue testing indefinitely |
+| S during testing or directly after stable | `1.0.1` stable downloads | `1.0.1-dev.01` |
+| H from either phase | Separate stable patch | Resume the original phase and counters |
+
+Show the actual branch, verified stable, working package, next labels, audience and delivery before selection. Offer compact and detailed views. After verification show the commit, archive, downloads, stable status and next choices. Enter at exit only acknowledges the result. Keep both typed approvals. Freeze development when P verifies. Reject stale development Prep thereafter. Each counter has a minimum width of two digits and continues beyond 99. Reconcile a pending publication before switching phases.
+
+Keep hotfix records in the same project history and distinguish them by the verified worktree branch. A hotfix advancing stable to `1.0.1` preserves the original stem and counters. Integrate the tested fix, preserve release notes, and retarget a conflicting package to `1.0.2` or higher before publication. Check main ancestry before promotion.
 
 Prep calculates a proposed `publicationId` and a fresh build ID. Rebuilding or cancelling leaves the sequence unchanged. Recheck under a project-wide publishing lock. Archive the identity before transfer. Only a verified Push advances its counter. Reconcile pending records against provider history before retrying the same build. Reject stale Prep, duplicate numbers and mutable tags. Keep verified numbering records when manually managing storage. Never renumber old releases.
 
 Use `publicationId.display` in reviews, titles and filenames. Use `publicationId.identifier` for strict SemVer consumers, for example `0.3.1-dev.1`. Numeric prerelease identifiers with leading zeros are invalid SemVer. Sort counters numerically and show at least two digits, including `09`, `10` and `100`. Preserve the numeric base for loader fields, synchronized metadata and dated changelogs. Use the tokens `{display}`, `{identifier}` and `{iteration}` for compatible Prep commands. Check the selected action independently.
 
-Pass the exact Prep `publicationId` and `build` through the project publisher's inspect callback. Generic Prep writes `publication.json` in the private stage. With complete configured prerelease downloads and release notes it also writes a verified `public/` selection. Validate the same label in the manifest. A native publisher can vendor `scripts/release_cycle.py` and call `propose(base, action, records, retry)` with triples of identity, immutable build ID and verified status. Use `choose(base)` only from an attended verified stable path, then recheck the clean branch, archive, version and mirrors before applying the native updater.
+Pass the exact Prep `publicationId` and `build` through the project publisher's inspect callback. Generic Prep writes `publication.json` in the private stage. With complete configured prerelease downloads and release notes it also writes a verified `public/` selection. Validate the same label in the manifest. A native publisher can vendor `scripts/release_cycle.py` and call `next_publication(target, action, records, retry)` with rows containing identity, immutable build ID, verified status and hotfix flag. Use `choose(base)` only from an attended verified stable path, then recheck the clean branch, archive, version and mirrors before applying the native updater.
 
 Explicit alpha, beta and RC workflows can keep their full identifiers with numbering disabled. For numeric four-part loaders preserve the native revision contract. Pass a separate preview identifier with `--version` and verify actual upgrade ordering. Avoid attaching display suffixes to numeric-only fields.
 
@@ -98,7 +106,7 @@ The generic guard writes a pending record after both confirmations and final che
 
 ## Continue development
 
-After a verified stable Push, offer Enter or P for the next patch or final revision, M for minor, B for major and S to skip. Enter at the separate confirmation skips the change. Show the exact old and proposed values. Require a separate typed `yes` to edit local source. For example, after `0.3.1` the choices are `0.3.2`, `0.4.0` and `1.0.0`. Skip on redirection, cancellation, hotfix branches, source drift or incomplete verification. The generic Git guard requires the configured development branch and unchanged clean source. If a publisher creates a commit, use the native verified commit check or resume with N on the synchronized snapshot. Never repeat a completed publication because the local step failed.
+The next phase after a verified regular stable Push is always development. For optional package retargeting, offer Enter or P for the next patch or final revision, M for minor, B for major and S to skip. Enter at the separate confirmation skips the change. Show the exact old and proposed values. Require a separate typed `yes` to edit local source. For example, after `0.3.1` the choices are `0.3.2`, `0.4.0` and `1.0.0`. Skip on redirection, cancellation, hotfix branches, source drift or incomplete verification. The generic Git guard requires the configured development branch and unchanged clean source. If a publisher creates a commit, use the native verified commit check or resume with N on the synchronized snapshot. Never repeat a completed publication because the local step failed.
 
 Update the authoritative source and mirrors together after a checkpoint. Preserve releases, tags, old changelogs, running applications and the index. Show the changed fields. A version change requires fresh dated notes and Prep. Build separately to refresh binaries. Do not auto-commit, push or start a build.
 

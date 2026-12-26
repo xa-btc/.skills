@@ -171,7 +171,7 @@ MyProject/
 
 ## 3. Release lifecycle
 
-After verifying stable, offer to start the next development cycle locally from that exact commit. Recommend a patch for routine compatible changes or increment the final revision of a numeric loader. Require an explicit choice for minor or major changes. Follow [numbered previews](release-operations.md#numbered-previews) for the standard development and prerelease sequence. The table below illustrates an optional extended testing cycle. Choose the next target according to the change. A new version starts a new sequence of builds. No permanent fork, background agent or branch per build is required.
+After verifying regular stable, default to development automatically. Keep the cycle stem and both counters across isolated hotfixes. Offer a separately confirmed package update from the verified commit. Recommend a patch for routine compatible changes or increment the final revision of a numeric loader. Require an explicit choice for minor or major changes. Follow [numbered previews](release-operations.md#numbered-previews) for the standard development and prerelease sequence. The table below illustrates an optional extended testing cycle. Choose the next target according to the change. A new version starts a new sequence of builds. No permanent fork, background agent or branch per build is required.
 
 | Phase | Example | Who uses it | Exit condition |
 |---|---|---|---|

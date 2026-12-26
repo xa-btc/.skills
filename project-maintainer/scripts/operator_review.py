@@ -187,6 +187,20 @@ def _publish(root, action, settings, snapshot, pinned, before, send, verify):
     if record and not record.with_suffix(".verified").exists():
         from core import sha
         create(record.with_suffix(".verified"), sha(record))
+    if record and settings.get("numberedPreviews") and label:
+        try:
+            from release_cycle import bump, lifecycle, sequence, next_publication, numbers
+            from project_storage import publications
+            rows = publications(root)
+            stable, stem = lifecycle(rows)
+            target = plan["version"]
+            if stable and numbers(target) <= numbers(stable):
+                target = bump(stable)
+            phase = "prerelease" if sequence(target, rows)[1]["prerelease"] else "development"
+            print("Verified", label["display"], "| delivery", plan["route"]["delivery"], "| stable", stable or "none")
+            print("Next Prep", next_publication(target, phase, rows)["display"], "| package", target)
+        except Exception as error:
+            print("Published. Check history before continuing.", str(error))
     if record and settings.get("numberedPreviews") and action == "stable":
         try:
             print("Verified stable publication", plan["version"])
