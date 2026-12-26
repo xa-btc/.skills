@@ -98,7 +98,7 @@ The generic guard writes a pending record after both confirmations and final che
 
 ## Continue development
 
-After a verified stable Push, offer P for the next patch, M for minor, B for major and Enter to skip. Show the exact old and proposed values. Require a separate typed `yes` to edit local source. For example, after `0.3.1` the choices are `0.3.2`, `0.4.0` and `1.0.0`. Skip on redirection, cancellation, hotfix branches, source drift or incomplete verification. The generic Git guard requires the configured development branch and unchanged clean source. If a publisher creates a commit, use the native verified commit check or resume with N on the synchronized snapshot. Never repeat a completed publication because the local step failed.
+After a verified stable Push, offer Enter or P for the next patch or final revision, M for minor, B for major and S to skip. Enter at the separate confirmation skips the change. Show the exact old and proposed values. Require a separate typed `yes` to edit local source. For example, after `0.3.1` the choices are `0.3.2`, `0.4.0` and `1.0.0`. Skip on redirection, cancellation, hotfix branches, source drift or incomplete verification. The generic Git guard requires the configured development branch and unchanged clean source. If a publisher creates a commit, use the native verified commit check or resume with N on the synchronized snapshot. Never repeat a completed publication because the local step failed.
 
 Update the authoritative source and mirrors together after a checkpoint. Preserve releases, tags, old changelogs, running applications and the index. Show the changed fields. A version change requires fresh dated notes and Prep. Build separately to refresh binaries. Do not auto-commit, push or start a build.
 

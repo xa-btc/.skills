@@ -59,13 +59,16 @@ def choose(base):
     """No mutation or implied consent. The caller rechecks stable and performs the update."""
     options = {k: bump(base, v) for k, v in (("p","patch"), ("m","minor"), ("b","major"))}
     print(f"Local source only. Stable {base} stays published. No build, commit or upload.")
-    print(f"P  Patch {options['p']} (recommended)    M  Minor {options['m']}    B  Major {options['b']}")
+    print(f"P  Patch {options['p']} (default)    M  Minor {options['m']}    B  Major {options['b']}")
     try:
-        key = input("Start next version? P / M / B or Enter to skip > ").strip().lower()
+        key = input("Next local version: Enter/P patch, M minor, B major, S skip > ").strip().lower() or "p"
+        if key in ("s", "q"):
+            return None
         if key not in options:
+            print("Unknown choice. Local version unchanged.")
             return None
         target = options[key]
-        answer = input(f"Type yes to change local source from {base} to {target} > ").strip().lower()
+        answer = input(f"Type yes to change local source from {base} to {target}, or press Enter to skip > ").strip().lower()
         return target if answer == "yes" else None
     except (EOFError, KeyboardInterrupt):
         return None

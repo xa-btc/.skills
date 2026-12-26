@@ -931,7 +931,10 @@ class Acceptance(unittest.TestCase):
         self.assertLess(order("1.0.1-prerelease.9"), order("1.0.1-prerelease.10"))
         self.assertLess(order("1.0.1-prerelease.10"), order("1.0.1"))
         with patch("builtins.print"):
-            for reply in ([""], ["p", "no"], [EOFError()], [KeyboardInterrupt()]):
+            for reply, target in ((["", "yes"], "1.0.2"), (["P", "yes"], "1.0.2"), (["M", "yes"], "1.1.0"), (["B", "yes"], "2.0.0")):
+                with patch("builtins.input", side_effect=reply):
+                    self.assertEqual(choose("1.0.1"), target)
+            for reply in (["s"], ["q"], ["x"], ["", ""], ["p", "no"], [EOFError()], [KeyboardInterrupt()], ["", EOFError()], ["p", KeyboardInterrupt()]):
                 with patch("builtins.input", side_effect=reply):
                     self.assertIsNone(choose("1.0.1"))
         self.seed()
